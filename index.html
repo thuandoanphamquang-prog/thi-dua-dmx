@@ -3126,11 +3126,15 @@
             }
 
             // Nhận Tỷ lệ Trả Chậm cuối sheet & Tổng kết số ngành đạt >= 100%
-            if (parsedJson.ty_le_tra_cham !== undefined && parsedJson.ty_le_tra_cham !== null && !isNaN(Number(parsedJson.ty_le_tra_cham))) {
+            if (parsedJson.ty_le_tra_cham !== undefined && parsedJson.ty_le_tra_cham !== null && !isNaN(Number(parsedJson.ty_le_tra_cham)) && Number(parsedJson.ty_le_tra_cham) > 0) {
                 appState.myInstallmentRate = Number(Number(parsedJson.ty_le_tra_cham).toFixed(2));
             }
-            if (parsedJson.doanh_thu_tra_cham !== undefined && parsedJson.doanh_thu_tra_cham !== null && !isNaN(Number(parsedJson.doanh_thu_tra_cham))) {
+            if (parsedJson.doanh_thu_tra_cham !== undefined && parsedJson.doanh_thu_tra_cham !== null && !isNaN(Number(parsedJson.doanh_thu_tra_cham)) && Number(parsedJson.doanh_thu_tra_cham) > 0) {
                 appState.myInstallmentAmount = Number(Number(parsedJson.doanh_thu_tra_cham).toFixed(2));
+                if ((!parsedJson.ty_le_tra_cham || Number(parsedJson.ty_le_tra_cham) === 0) && Number(parsedJson.doanh_thu_lk || appState.currTotalRevenue) > 0) {
+                    const revBase = Number(parsedJson.doanh_thu_lk || appState.currTotalRevenue);
+                    appState.myInstallmentRate = Number(((appState.myInstallmentAmount / revBase) * 100).toFixed(2));
+                }
             }
             if (parsedJson.nganh_dat_100 !== undefined && parsedJson.nganh_dat_100 !== null && !isNaN(Number(parsedJson.nganh_dat_100))) {
                 appState.myCompleted100Override = Math.round(Number(parsedJson.nganh_dat_100));
@@ -3275,6 +3279,12 @@
 
                     if (newItems.length > 0) {
                         appState.items = newItems;
+                        if (typeof appState.myCompleted100Override === 'number' && preservedUnmatchedCount > 0) {
+                            const localComp100 = countActualCompleted100(newItems);
+                            if (localComp100 > appState.myCompleted100Override) {
+                                appState.myCompleted100Override = localComp100;
+                            }
+                        }
                         saveState();
                         recordHistorySnapshot(sourceTag, false);
                         closePasteModal();
