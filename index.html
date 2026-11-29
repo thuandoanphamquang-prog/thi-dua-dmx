@@ -310,7 +310,8 @@
                         <span id="kpiCompleted100RankBadge" class="px-1.5 py-0.5 rounded bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300 text-[10px] font-extrabold">#--/--</span>
                     </div>
                     <div class="mt-1 flex items-baseline gap-1">
-                        <span id="kpiCompleted100Count" class="font-extrabold text-lg sm:text-xl text-sky-700 dark:text-sky-400">3</span>
+                        <input id="kpiCompleted100Input" type="number" inputmode="numeric" min="0" max="60" value="5" onchange="updateCompleted100Manual(this.value)"
+                            class="w-12 font-extrabold text-lg sm:text-xl text-sky-700 dark:text-sky-400 bg-transparent border-b border-dashed border-sky-300 dark:border-sky-700 focus:border-sky-600 focus:outline-none">
                         <span id="kpiCompleted100Total" class="text-xs font-semibold text-slate-500">/ 39 ngành</span>
                     </div>
                 </div>
@@ -356,7 +357,7 @@
                 <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" id="filterTabs">
                     <button type="button" onclick="setFilter('all')" data-filter="all" class="filter-btn active shrink-0 min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-semibold bg-navy-800 text-white transition">Tất cả (39)</button>
                     <button type="button" onclick="setFilter('changed')" data-filter="changed" class="filter-btn shrink-0 min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 transition">Thay đổi (7)</button>
-                    <button type="button" onclick="setFilter('actual100')" data-filter="actual100" class="filter-btn shrink-0 min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-semibold bg-sky-50 text-sky-800 border border-sky-200 transition">LK Đạt ≥100% (3)</button>
+                    <button type="button" onclick="setFilter('actual100')" data-filter="actual100" class="filter-btn shrink-0 min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-semibold bg-sky-50 text-sky-800 border border-sky-200 transition">LK Đạt ≥100% (5)</button>
                     <button type="button" onclick="setFilter('shift_pending')" data-filter="shift_pending" class="filter-btn shrink-0 min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 transition">Chưa xong ca (39)</button>
                     <button type="button" onclick="setFilter('safe')" data-filter="safe" class="filter-btn shrink-0 min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 transition">Dự kiến ≥100%</button>
                     <button type="button" onclick="setFilter('near')" data-filter="near" class="filter-btn shrink-0 min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 transition">Gần đạt 50-99%</button>
@@ -624,7 +625,7 @@
                         </button>
                     </div>
                     <textarea id="geminiPromptBox" rows="5" readonly class="w-full p-2.5 text-xs font-mono bg-white dark:bg-slate-950 border border-sky-200 dark:border-sky-800 rounded-lg text-slate-700 dark:text-slate-300 focus:outline-none">Cập nhật dữ liệu LŨY KẾ mới nhất từ file SK THI ĐUA LUỸ KẾ trên Drive cho Đoàn Phạm Quang Thuận (168806) và xuất duy nhất 1 khối JSON chuẩn (không giải thích thêm) gồm đủ tất cả ngành hàng, tỷ lệ TRẢ CHẬM cuối sheet và Tổng kết ngành hàng đạt >= 100% theo mẫu:
-{"ngay_da_chay": 26, "tong_ngay_thang": 30, "tong_target": 1617.00, "doanh_thu_lk": 830.00, "ty_le_tra_cham": 38.50, "nganh_dat_100": 3, "categories": [{"name": "T11 - CE LG", "target": 113.00, "curr": 48.49, "unit": "Tr.đ"}]}</textarea>
+{"ngay_da_chay": 26, "tong_ngay_thang": 30, "tong_target": 1617.00, "doanh_thu_lk": 830.00, "ty_le_tra_cham": 38.50, "nganh_dat_100": 5, "categories": [{"name": "T11 - CE LG", "target": 113.00, "curr": 48.49, "unit": "Tr.đ"}]}</textarea>
                 </div>
 
                 <div>
@@ -632,7 +633,7 @@
                         <label class="text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wide">Bước 2: Dán khối JSON vào đây</label>
                         <button type="button" onclick="fillSampleUpdate()" class="text-xs font-semibold text-navy-800 dark:text-sky-400 hover:underline py-1">Điền thử JSON ngày tiếp theo</button>
                     </div>
-                    <textarea id="pasteArea" rows="6" placeholder='{"ngay_da_chay": 26, "doanh_thu_lk": 830.00, "ty_le_tra_cham": 38.50, "nganh_dat_100": 3, "categories": [...]}'
+                    <textarea id="pasteArea" rows="6" placeholder='{"ngay_da_chay": 26, "doanh_thu_lk": 830.00, "ty_le_tra_cham": 38.50, "nganh_dat_100": 5, "categories": [...]}'
                         class="w-full p-3 font-mono bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white dark:focus:bg-slate-900"></textarea>
                 </div>
             </div>
@@ -1046,9 +1047,10 @@
             appState.items.forEach(it => {
                 myCats[it.name] = it.curr;
             });
-            const myComp100 = typeof appState.myCompleted100Override === 'number'
+            const actualCalcMyComp100 = countActualCompleted100(appState.items);
+            const myComp100 = (typeof appState.myCompleted100Override === 'number' && appState.myCompleted100Override > 0)
                 ? appState.myCompleted100Override
-                : countActualCompleted100(appState.items);
+                : actualCalcMyComp100;
 
             const myRecord = {
                 id: MY_EMP_ID,
@@ -1066,12 +1068,13 @@
                 .filter(m => String(m.id || '').indexOf(MY_EMP_ID) === -1 && normalizeText(m.name) !== normalizeText(MY_EMP_NAME))
                 .map(m => {
                     const safeId = String(m.id || '').trim();
-                    let peerComp100 = typeof m.completed100 === 'number' ? m.completed100 : null;
+                    let peerComp100 = (typeof m.completed100 === 'number' && m.completed100 > 0) ? m.completed100 : null;
                     if (peerComp100 === null) {
-                        peerComp100 = 0;
+                        let calcCnt = 0;
                         appState.items.forEach(it => {
-                            if (it.target > 0 && getMemberCategoryValue(m, it) >= it.target) peerComp100++;
+                            if (it.target > 0 && getMemberCategoryValue(m, it) >= it.target) calcCnt++;
                         });
+                        peerComp100 = calcCnt > 0 ? calcCnt : (typeof m.completed100 === 'number' ? m.completed100 : 0);
                     }
                     const peerRev = Number(m.revenue || 0);
                     const peerInstAmt = Number(m.installmentAmount || 0);
@@ -2123,6 +2126,16 @@
             }
         }
 
+        function updateCompleted100Manual(val) {
+            const n = parseInt(val, 10);
+            if (!isNaN(n) && n >= 0 && n <= 60) {
+                appState.myCompleted100Override = n;
+                saveState();
+                renderTable();
+                showToast(`Đã cập nhật số ngành đạt ≥100%: ${n} ngành`);
+            }
+        }
+
         function scrollToTeamComparison(tabKey = 'revenue') {
             if (isTableFullscreen) toggleTableFullscreen();
             setTeamTab(tabKey);
@@ -2310,9 +2323,10 @@
 
             // 3. Render Completed Categories >= 100% (Tổng kết Ngành Hàng đạt trên 100%)
             const compRank = calcCompleted100RankInfo();
-            const myComp = typeof appState.myCompleted100Override === 'number'
+            const actualLocalComp = countActualCompleted100(appState.items);
+            const myComp = (typeof appState.myCompleted100Override === 'number' && appState.myCompleted100Override > 0)
                 ? appState.myCompleted100Override
-                : countActualCompleted100(appState.items);
+                : actualLocalComp;
             const totalCatCount = Math.max(1, appState.items.length);
 
             const compSumEl = document.getElementById('teamComp100MySummary');
@@ -2637,15 +2651,16 @@
             }
 
             // KPI Tổng kết Ngành Hàng đạt >= 100% lũy kế
-            const comp100Count = typeof appState.myCompleted100Override === 'number'
+            const actualComp100Local = countActualCompleted100(appState.items);
+            const comp100Count = (typeof appState.myCompleted100Override === 'number' && appState.myCompleted100Override > 0)
                 ? appState.myCompleted100Override
-                : countActualCompleted100(appState.items);
+                : actualComp100Local;
             const comp100Rank = calcCompleted100RankInfo();
-            const compCountEl = document.getElementById('kpiCompleted100Count');
+            const compCountInputEl = document.getElementById('kpiCompleted100Input');
             const compTotalEl = document.getElementById('kpiCompleted100Total');
             const compBadgeEl = document.getElementById('kpiCompleted100RankBadge');
             const compNoteEl = document.getElementById('kpiCompleted100RankNote');
-            if (compCountEl) compCountEl.textContent = comp100Count;
+            if (compCountInputEl) compCountInputEl.value = comp100Count;
             if (compTotalEl) compTotalEl.textContent = `/ ${totalItemsCount} ngành`;
             if (compBadgeEl) compBadgeEl.textContent = `#${comp100Rank.rank}/${comp100Rank.total}`;
             if (compNoteEl) {
@@ -3136,7 +3151,7 @@
                     appState.myInstallmentRate = Number(((appState.myInstallmentAmount / revBase) * 100).toFixed(2));
                 }
             }
-            if (parsedJson.nganh_dat_100 !== undefined && parsedJson.nganh_dat_100 !== null && !isNaN(Number(parsedJson.nganh_dat_100))) {
+            if (parsedJson.nganh_dat_100 !== undefined && parsedJson.nganh_dat_100 !== null && !isNaN(Number(parsedJson.nganh_dat_100)) && Number(parsedJson.nganh_dat_100) > 0) {
                 appState.myCompleted100Override = Math.round(Number(parsedJson.nganh_dat_100));
             } else {
                 appState.myCompleted100Override = null;
