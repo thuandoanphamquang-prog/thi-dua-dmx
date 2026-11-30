@@ -728,8 +728,9 @@
                     <input id="appsScriptUrlInput" type="url" value="https://script.google.com/macros/s/AKfycbwvQ77k6Y8kaKG86GyQD2_vxQSwsHHAM6lhZzpkWHO6_vBCvexkzo89mIHIw9D9x6px/exec" placeholder="https://script.google.com/macros/s/.../exec"
                         class="w-full p-2.5 font-mono text-[11px] bg-white dark:bg-slate-950 border border-amber-300 dark:border-amber-700 rounded-xl text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-500">
                     <div class="flex gap-2">
-                        <button type="button" onclick="saveAppsScriptUrl()" class="flex-1 min-h-[38px] px-3 py-1.5 bg-navy-800 hover:bg-navy-900 text-white font-bold rounded-xl transition">Lưu Link</button>
-                        <button type="button" onclick="saveAppsScriptUrl(); syncFromGoogleDrive();" class="flex-1 min-h-[38px] px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold rounded-xl transition">Lưu & Đồng Bộ Ngay</button>
+                        <button type="button" onclick="saveAppsScriptUrl()" class="flex-1 min-h-[38px] px-2.5 py-1.5 bg-navy-800 hover:bg-navy-900 text-white font-bold rounded-xl transition">Lưu Link</button>
+                        <button type="button" onclick="saveAppsScriptUrl(); syncFromGoogleDrive();" class="flex-1 min-h-[38px] px-2.5 py-1.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold rounded-xl transition">Lưu & Đồng Bộ</button>
+                        <button type="button" onclick="testOpenAppsScriptUrl()" title="Mở trực tiếp link Script trên tab mới để kiểm tra" class="min-h-[38px] px-2.5 py-1.5 bg-white dark:bg-slate-800 hover:bg-slate-100 text-slate-700 dark:text-slate-200 border border-amber-300 dark:border-amber-700 font-bold rounded-xl transition">Mở Thử</button>
                     </div>
                     <div class="flex items-center justify-between pt-2 border-t border-amber-200/70 dark:border-amber-800/60">
                         <label class="flex items-center gap-2 cursor-pointer select-none text-[11px] font-semibold text-amber-950 dark:text-amber-200">
@@ -1398,15 +1399,24 @@
             showToast("Đã lưu đường link đồng bộ Google Drive!");
         }
 
+        function testOpenAppsScriptUrl() {
+            const input = document.getElementById('appsScriptUrlInput');
+            const url = (input && input.value.trim()) ? input.value.trim() : appsScriptUrl;
+            if (!url || !url.startsWith('http')) {
+                showToast("Chưa có đường link Apps Script hợp lệ!");
+                return;
+            }
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
         function isPreviewSandboxEnv() {
             return window.location.protocol === 'blob:' || window.location.origin === 'null';
         }
 
-        // --- ĐỒNG BỘ LỊCH SỬ LÊN/XUỐNG TAB 'APP_HISTORY_LOG' TRÊN GOOGLE SHEETS ---
         function mergeCloudHistoryIntoLocal(cloudEntries) {
-            if (!Array.isArray(cloudEntries) || cloudEntries.length === 0) return false;
+            if (!Array.isArray(cloudEntries) || cloudEntries.length === 0) return;
             const validCloud = pruneOldHistory(cloudEntries);
-            if (validCloud.length === 0) return false;
+            if (validCloud.length === 0) return;
 
             const mergedMap = new Map();
             validCloud.forEach(item => {
@@ -1414,25 +1424,13 @@
             });
             historyLog.forEach(localItem => {
                 if (!mergedMap.has(localItem.id)) {
-                    const sameAutoDay = localItem.id.indexOf('manual_') === -1 && validCloud.some(c =>
-                        c.id.indexOf('manual_') === -1 &&
-                        c.daysPassed === localItem.daysPassed &&
-                        (c.monthPrefix || 'T11') === (localItem.monthPrefix || 'T11')
-                    );
-                    if (!sameAutoDay) {
-                        mergedMap.set(localItem.id, localItem);
-                    }
+                    mergedMap.set(localItem.id, localItem);
                 }
             });
 
-            const combined = pruneOldHistory(Array.from(mergedMap.values()))
+            historyLog = pruneOldHistory(Array.from(mergedMap.values()))
                 .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
-            if (combined.length > 0) {
-                historyLog = combined;
-                saveHistory(historyLog);
-                return true;
-            }
-            return false;
+            saveHistory(historyLog);
         }
 
         async function syncHistoryEntryToCloud(entry) {
@@ -1450,27 +1448,26 @@
         async function deleteCloudHistoryRemote(id) {
             if (!appsScriptUrl || !appsScriptUrl.startsWith('http') || isPreviewSandboxEnv()) return;
             try {
-                await fetch(appsScriptUrl, {
-                    method: 'POST',
-                    mode: 'no-cors',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({ action: 'delete_history', id })
+                const sep = appsScriptUrl.includes('?') ? '&' : '?';
+                await fetch(`${appsScriptUrl}${sep}action=delete_history&id=${encodeURIComponent(id)}&_t=${Date.now()}`, {
+                    method: 'GET',
+                    mode: 'no-cors'
                 });
             } catch (e) {}
         }
 
         async function pushAllLocalHistoryToCloud() {
             if (!appsScriptUrl || !appsScriptUrl.startsWith('http')) {
-                showToast("Chưa cấu hình link Apps Script!");
+                showToast("Chưa gắn link Apps Script trong Cài đặt!");
                 return;
             }
             if (isPreviewSandboxEnv()) {
-                showToast("Hãy mở trên link GitHub Pages để đẩy lịch sử lên Google Sheets!");
+                showToast("Hãy mở qua link GitHub Pages để đẩy lịch sử lên Google Sheets!");
                 return;
             }
             const validEntries = pruneOldHistory(historyLog);
             if (validEntries.length === 0) {
-                showToast("Không có bản ghi lịch sử nào để đẩy!");
+                showToast("Không có mốc lịch sử nào để đẩy!");
                 return;
             }
             showToast(`Đang đẩy ${validEntries.length} mốc lịch sử lên tab APP_HISTORY_LOG...`);
@@ -1479,10 +1476,10 @@
                     method: 'POST',
                     mode: 'no-cors',
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({ action: 'bulk_save_history', entries: validEntries })
+                    body: JSON.stringify({ action: 'save_batch', entries: validEntries })
                 });
-                showToast(`Đã gửi ${validEntries.length} mốc lịch sử lên Google Sheets!`);
-            } catch (e) {
+                showToast(`Đã đẩy ${validEntries.length} mốc lịch sử lên Google Sheets thành công!`);
+            } catch (err) {
                 showToast("Lỗi khi đẩy lịch sử lên Google Sheets!");
             }
         }
@@ -1490,11 +1487,51 @@
         async function pullHistoryFromDrive() {
             const icon = document.getElementById('pullHistoryIcon');
             if (icon) icon.classList.add('animate-spin');
-            await syncFromGoogleDrive(false, true);
-            if (icon) icon.classList.remove('animate-spin');
-            if (!document.getElementById('historyModal').classList.contains('hidden')) {
+            try {
+                await syncFromGoogleDrive(false, true);
                 renderHistoryModal();
+            } finally {
+                if (icon) icon.classList.remove('animate-spin');
             }
+        }
+
+        async function fetchAppsScriptWithRetry(baseUrl) {
+            const sep = baseUrl.includes('?') ? '&' : '?';
+            const fetchUrl = `${baseUrl}${sep}_t=${Date.now()}`;
+            let lastErr = null;
+
+            for (let attempt = 0; attempt < 2; attempt++) {
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), 25000);
+                try {
+                    const response = await fetch(fetchUrl, {
+                        method: 'GET',
+                        mode: 'cors',
+                        credentials: 'omit',
+                        redirect: 'follow',
+                        cache: 'no-store',
+                        signal: controller.signal
+                    });
+                    clearTimeout(timer);
+                    if (!response.ok) {
+                        throw new Error(`HTTP_${response.status}`);
+                    }
+                    const rawText = await response.text();
+                    try {
+                        return JSON.parse(rawText);
+                    } catch (e) {
+                        throw new Error('INVALID_JSON_RESPONSE');
+                    }
+                } catch (err) {
+                    clearTimeout(timer);
+                    lastErr = err;
+                    if (err && err.message === 'INVALID_JSON_RESPONSE') break;
+                    if (attempt === 0) {
+                        await new Promise(r => setTimeout(r, 900));
+                    }
+                }
+            }
+            throw lastErr || new Error('FETCH_FAILED');
         }
 
         async function syncFromGoogleDrive(silent = false, onlyHistoryToast = false) {
@@ -1523,30 +1560,12 @@
             if (!silent) showToast(onlyHistoryToast ? "Đang tải lịch sử từ Google Sheets..." : "Đang kéo dữ liệu & lịch sử mới nhất từ Google Drive...");
 
             try {
-                const sep = appsScriptUrl.includes('?') ? '&' : '?';
-                const fetchUrl = `${appsScriptUrl}${sep}_t=${Date.now()}`;
-                const response = await fetch(fetchUrl, {
-                    method: 'GET',
-                    mode: 'cors',
-                    credentials: 'omit',
-                    redirect: 'follow'
-                });
-                if (!response.ok) {
-                    throw new Error(`HTTP ${response.status}`);
-                }
-                const rawText = await response.text();
-                let parsedJson;
-                try {
-                    parsedJson = JSON.parse(rawText);
-                } catch (parseErr) {
-                    throw new Error('INVALID_JSON_RESPONSE');
-                }
+                const parsedJson = await fetchAppsScriptWithRetry(appsScriptUrl);
 
                 lastDriveRawJson = JSON.stringify(parsedJson, null, 2);
                 const debugBox = document.getElementById('driveDebugBox');
                 if (debugBox) debugBox.value = lastDriveRawJson;
 
-                // Gộp lịch sử từ Cloud Sheet (APP_HISTORY_LOG) trước khi áp số liệu
                 let cloudHistCount = 0;
                 if (Array.isArray(parsedJson.history_cloud)) {
                     cloudHistCount = parsedJson.history_cloud.length;
@@ -1572,11 +1591,14 @@
             } catch (err) {
                 const diagEl = document.getElementById('driveSyncDiagSummary');
                 const isSandbox = isPreviewSandboxEnv();
-                const errMsg = err && err.message === 'INVALID_JSON_RESPONSE'
-                    ? "Apps Script trả về HTML lỗi thay vì JSON — kiểm tra lại code Mã.gs và quyền Deploy 'Bất kỳ ai'."
-                    : (isSandbox
-                        ? "Khung xem trước (Preview) đang chặn kết nối ra Google Drive. Hãy mở qua link GitHub Pages để đồng bộ hoặc dùng 'Dán JSON'."
-                        : "Không kết nối được Apps Script (CORS/Mạng). Kiểm tra quyền Deploy 'Bất kỳ ai' và đảm bảo Mã.gs không bị lỗi chạy.");
+                let errMsg = "Không kết nối được Apps Script (CORS/Mạng). Hãy bấm 'Mở Thử' — nếu hiện trang đăng nhập Google, hãy vào Apps Script đổi quyền truy cập thành 'Bất kỳ ai'.";
+                if (err && err.message === 'INVALID_JSON_RESPONSE') {
+                    errMsg = "Apps Script trả về HTML lỗi thay vì JSON — hãy bấm 'Mở Thử' để xem dòng báo lỗi đỏ của Google Sheets.";
+                } else if (err && err.name === 'AbortError') {
+                    errMsg = "Apps Script phản hồi quá lâu (>25s). Hãy bấm Đồng Bộ lại thêm 1 lần.";
+                } else if (isSandbox) {
+                    errMsg = "Khung xem trước (Preview) đang chặn kết nối ra Google Drive. Hãy mở qua link GitHub Pages để đồng bộ hoặc dùng 'Dán JSON'.";
+                }
 
                 if (diagEl) {
                     diagEl.innerHTML = `<strong class="text-rose-600">Lỗi đồng bộ:</strong> ${errMsg}`;
