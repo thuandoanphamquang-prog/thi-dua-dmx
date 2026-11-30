@@ -207,7 +207,7 @@
 
     <main class="max-w-7xl mx-auto px-3.5 sm:px-6 mt-3.5 sm:mt-5 space-y-4">
 
-        <!-- KPI Overview Cards (8 Cards: Ngày, Mục tiêu, Lũy kế DT, Cần chạy, Dự kiến, Nhảy số, Tỷ lệ Trả Chậm, Tổng kết ≥100%) -->
+        <!-- KPI Overview Cards (8 Cards) -->
         <section class="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3">
             <!-- Control Card: Ngày chạy -->
             <div class="bg-white dark:bg-slate-900 rounded-2xl p-3 sm:p-3.5 shadow-xs border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between">
@@ -284,7 +284,7 @@
                 </div>
             </div>
 
-            <!-- KPI 5: Tỷ lệ Trả Chậm (Xếp hạng cuối sheet) -->
+            <!-- KPI 5: Tỷ lệ Trả Chậm -->
             <div class="bg-white dark:bg-slate-900 rounded-2xl p-3 sm:p-3.5 shadow-xs border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between">
                 <div>
                     <div class="flex items-center justify-between gap-1">
@@ -349,11 +349,9 @@
             <div id="moversChips" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
         </section>
 
-        <!-- Main Data Section (Card View / Table View / Zoom / Fullscreen) -->
+        <!-- Main Data Section -->
         <section id="tableSection" class="bg-white dark:bg-slate-900 rounded-2xl shadow-xs border border-slate-200/80 dark:border-slate-800 overflow-hidden transition-all">
-            <!-- Toolbar -->
             <div class="p-3 sm:p-3.5 bg-slate-50/90 dark:bg-slate-900/90 border-b border-slate-200 dark:border-slate-800 flex flex-col gap-2.5">
-                <!-- Row 1: Filter Tabs -->
                 <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" id="filterTabs">
                     <button type="button" onclick="setFilter('all')" data-filter="all" class="filter-btn active shrink-0 min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-semibold bg-navy-800 text-white transition">Tất cả (39)</button>
                     <button type="button" onclick="setFilter('changed')" data-filter="changed" class="filter-btn shrink-0 min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 transition">Thay đổi (7)</button>
@@ -364,7 +362,6 @@
                     <button type="button" onclick="setFilter('hard')" data-filter="hard" class="filter-btn shrink-0 min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 transition">Khó đạt &lt;50%</button>
                 </div>
 
-                <!-- Row 2: Search + View Mode Switcher + Zoom + Fullscreen -->
                 <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2">
                     <div class="relative flex-1">
                         <input id="searchInput" type="text" oninput="renderTable()" placeholder="Tìm ngành hàng, STT, hoặc combo (Android, LG, Sim, HC)..."
@@ -383,7 +380,6 @@
                             <option value="stt_asc">STT gốc</option>
                         </select>
 
-                        <!-- View Switcher: Thẻ vs Bảng -->
                         <div class="inline-flex items-center bg-slate-200/80 dark:bg-slate-800 rounded-xl p-0.5">
                             <button type="button" id="btnViewCards" onclick="setViewMode('cards')" class="min-h-[34px] px-2.5 py-1 rounded-lg text-xs font-bold transition flex items-center gap-1" title="Giao diện thẻ gọn cho điện thoại">
                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
@@ -395,14 +391,12 @@
                             </button>
                         </div>
 
-                        <!-- Zoom Control -->
                         <div class="inline-flex items-center bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-0.5">
                             <button type="button" onclick="changeTableZoom(-10)" class="min-h-[34px] px-2 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg transition">A-</button>
                             <button type="button" onclick="resetTableZoom()" id="zoomLevelLabel" class="min-h-[34px] px-1.5 text-[11px] font-bold text-navy-800 dark:text-sky-400">100%</button>
                             <button type="button" onclick="changeTableZoom(10)" class="min-h-[34px] px-2 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg transition">A+</button>
                         </div>
 
-                        <!-- Fullscreen Button -->
                         <button type="button" id="fullscreenBtn" onclick="toggleTableFullscreen()" class="min-h-[38px] inline-flex items-center gap-1.5 bg-navy-800 hover:bg-navy-900 active:scale-95 text-white text-xs font-semibold px-3 py-1.5 rounded-xl transition">
                             <svg id="fullscreenIconExpand" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
                             <svg id="fullscreenIconCompress" class="w-3.5 h-3.5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 9V4.5M9 9H4.5M9 9L3.75 3.75M9 15v4.5M9 15H4.5M9 15l-5.25 5.25M15 9h4.5M15 9V4.5M15 9l5.25-5.25M15 15h4.5M15 15v4.5m0-4.5l5.25 5.25"/></svg>
@@ -412,12 +406,8 @@
                 </div>
             </div>
 
-            <!-- MOBILE-FIRST CARD LIST VIEW -->
-            <div id="mobileCardsContainer" class="p-3 grid grid-cols-1 md:grid-cols-2 gap-2.5 max-h-[72vh] overflow-y-auto" style="font-size: 13px;">
-                <!-- Cards rendered by JS -->
-            </div>
+            <div id="mobileCardsContainer" class="p-3 grid grid-cols-1 md:grid-cols-2 gap-2.5 max-h-[72vh] overflow-y-auto" style="font-size: 13px;"></div>
 
-            <!-- FULL DESKTOP/TABLE VIEW -->
             <div id="tableScrollWrapper" class="table-scroll-container hidden overflow-x-auto max-h-[70vh]">
                 <table id="mainDataTable" class="w-full text-left border-collapse" style="font-size: 12px;">
                     <thead>
@@ -435,14 +425,12 @@
                             <th class="py-3 px-3 min-w-[200px]">Ghi Chú & Combo</th>
                         </tr>
                     </thead>
-                    <tbody id="tableBody" class="divide-y divide-slate-100 dark:divide-slate-800">
-                        <!-- Rows rendered by JS -->
-                    </tbody>
+                    <tbody id="tableBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
                 </table>
             </div>
         </section>
 
-        <!-- Team Ranking & Peer Comparison Section (4 Tabs: Doanh Thu, Trả Chậm, Tổng Kết Ngành Hàng >=100%, Vị Trí Từng Ngành) -->
+        <!-- Team Ranking & Peer Comparison Section -->
         <section id="teamComparisonSection" class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 shadow-xs border border-slate-200/80 dark:border-slate-800 space-y-3">
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 pb-2.5 border-b border-slate-200 dark:border-slate-800">
                 <div>
@@ -481,7 +469,7 @@
                 </div>
             </div>
 
-            <!-- Panel 2: Installment Rate (TRẢ CHẬM cuối sheet) Leaderboard -->
+            <!-- Panel 2: Installment Rate Leaderboard -->
             <div id="teamInstPanel" class="hidden space-y-2.5">
                 <div id="teamInstMySummary" class="p-3 rounded-xl bg-gradient-to-r from-purple-50 via-indigo-50 to-sky-50/70 dark:from-purple-950/50 dark:via-indigo-950/40 dark:to-sky-950/30 border border-purple-200/80 dark:border-purple-800/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"></div>
                 <div class="overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-xl">
@@ -500,7 +488,7 @@
                 </div>
             </div>
 
-            <!-- Panel 3: Completed Categories >= 100% (Tổng kết Ngành Hàng đạt trên 100%) -->
+            <!-- Panel 3: Completed Categories >= 100% -->
             <div id="teamComp100Panel" class="hidden space-y-2.5">
                 <div id="teamComp100MySummary" class="p-3 rounded-xl bg-gradient-to-r from-sky-50 via-emerald-50 to-amber-50/70 dark:from-sky-950/50 dark:via-emerald-950/40 dark:to-amber-950/30 border border-sky-200/80 dark:border-sky-800/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"></div>
                 <div class="overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-xl">
@@ -531,10 +519,8 @@
                     </div>
                 </div>
 
-                <!-- Selected Category Full Peer Breakdown -->
                 <div id="teamCatInspectBox" class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2"></div>
 
-                <!-- Overview Table of All Categories' Rank -->
                 <div class="overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-xl max-h-[42vh] overflow-y-auto">
                     <table class="w-full text-xs text-left border-collapse">
                         <thead class="bg-slate-900 text-white text-[11px] uppercase sticky top-0 z-10">
@@ -559,7 +545,6 @@
                 <span class="text-xs text-slate-500 dark:text-slate-400">Tự động phân bổ theo % dự kiến & mức cần chạy/ngày</span>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3 text-xs">
-                <!-- Nhóm 1 -->
                 <div class="p-3.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60 flex flex-col">
                     <div class="flex items-center justify-between gap-2 pb-2 border-b border-emerald-200/70 dark:border-emerald-800/60">
                         <span class="font-bold text-emerald-900 dark:text-emerald-300">1. Đã Đạt (Không Cần Chạy)</span>
@@ -569,7 +554,6 @@
                     <div id="tierDoneList" class="flex flex-wrap gap-1.5 mt-auto"></div>
                 </div>
 
-                <!-- Nhóm 2 -->
                 <div class="p-3.5 rounded-xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/60 flex flex-col">
                     <div class="flex items-center justify-between gap-2 pb-2 border-b border-sky-200/70 dark:border-sky-800/60">
                         <span class="font-bold text-sky-900 dark:text-sky-300">2. Gần Đạt (Tập Trung Chạy)</span>
@@ -579,7 +563,6 @@
                     <div id="tierNearList" class="flex flex-wrap gap-1.5 mt-auto"></div>
                 </div>
 
-                <!-- Nhóm 3 -->
                 <div class="p-3.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 flex flex-col">
                     <div class="flex items-center justify-between gap-2 pb-2 border-b border-amber-200/70 dark:border-amber-800/60">
                         <span class="font-bold text-amber-950 dark:text-amber-300">3. Có Thể Đạt Nếu Cố Gắng</span>
@@ -589,7 +572,6 @@
                     <div id="tierPushList" class="flex flex-wrap gap-1.5 mt-auto"></div>
                 </div>
 
-                <!-- Nhóm 4 -->
                 <div class="p-3.5 rounded-xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60 flex flex-col">
                     <div class="flex items-center justify-between gap-2 pb-2 border-b border-rose-200/70 dark:border-rose-800/60">
                         <span class="font-bold text-rose-950 dark:text-rose-300">4. Các Môn Khó Chạy</span>
@@ -670,20 +652,26 @@
         </div>
     </div>
 
-    <!-- MODAL 3: Lịch Sử Lưu Trữ 45 Ngày -->
+    <!-- MODAL 3: Lịch Sử Lưu Trữ 45 Ngày (Đồng bộ Cloud Sheet APP_HISTORY_LOG) -->
     <div id="historyModal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
         <div class="bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-2xl max-w-4xl w-full shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col max-h-[92vh]">
-            <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
+            <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between gap-2">
                 <div>
-                    <div class="flex items-center gap-2">
-                        <h3 class="font-bold text-base">Lịch Sử Cập Nhật (Lưu 45 Ngày)</h3>
-                        <span class="bg-sky-500/20 text-sky-200 border border-sky-400/30 text-[11px] font-semibold px-2 py-0.5 rounded-full">Tự dọn &gt; 45N</span>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h3 class="font-bold text-base">Lịch Sử Đồng Bộ (45 Ngày)</h3>
+                        <span id="cloudHistoryStatusBadge" class="bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 text-[11px] font-semibold px-2 py-0.5 rounded-full">☁️ Đồng bộ Google Sheets</span>
                     </div>
-                    <p class="text-xs text-slate-300 mt-0.5">Xem lại biến động từng ngày hoặc khôi phục mốc cũ</p>
+                    <p class="text-xs text-slate-300 mt-0.5">Tự động lưu lên tab <code class="font-mono text-amber-300">APP_HISTORY_LOG</code> để khôi phục khi cập nhật index.html</p>
                 </div>
-                <button type="button" onclick="closeHistoryModal()" class="text-slate-400 hover:text-white p-1.5">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-                </button>
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" id="btnPullCloudHistory" onclick="pullHistoryFromDrive()" class="min-h-[36px] px-3 py-1.5 text-xs font-bold bg-amber-400 hover:bg-amber-500 text-slate-950 rounded-xl shadow-xs transition flex items-center gap-1.5">
+                        <svg id="pullHistoryIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                        <span>Tải Từ Drive</span>
+                    </button>
+                    <button type="button" onclick="closeHistoryModal()" class="text-slate-400 hover:text-white p-1.5">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
             </div>
 
             <div class="p-4 sm:p-5 overflow-y-auto grid grid-cols-1 md:grid-cols-12 gap-4 flex-1">
@@ -700,9 +688,12 @@
                 </div>
             </div>
 
-            <div class="px-5 py-3 bg-slate-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
-                <span class="text-[11px] text-slate-500">Tự động lưu trữ 45 ngày gần nhất.</span>
-                <button type="button" onclick="closeHistoryModal()" class="min-h-[40px] px-4 py-2 text-xs font-semibold bg-slate-800 hover:bg-slate-900 text-white rounded-xl transition">Đóng</button>
+            <div class="px-5 py-3 bg-slate-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+                <span class="text-[11px] text-slate-500">Mọi mốc lưu đều được đẩy lên sheet <code class="font-mono">APP_HISTORY_LOG</code>.</span>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="pushAllLocalHistoryToCloud()" class="min-h-[38px] px-3 py-1.5 text-xs font-semibold bg-sky-600 hover:bg-sky-700 text-white rounded-xl transition">Đẩy Lịch Sử Lên Sheet</button>
+                    <button type="button" onclick="closeHistoryModal()" class="min-h-[38px] px-4 py-1.5 text-xs font-semibold bg-slate-800 hover:bg-slate-900 text-white rounded-xl transition">Đóng</button>
+                </div>
             </div>
         </div>
     </div>
@@ -733,7 +724,7 @@
                         </div>
                         <span id="scriptUrlStatusBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Đã kết nối</span>
                     </div>
-                    <p class="text-[11px] text-slate-600 dark:text-slate-400">Dán đường link Web App (<code class="font-mono text-amber-800 dark:text-amber-300">https://script.google.com/macros/s/.../exec</code>) vào ô dưới để tự động kéo ngành hàng, Trả chậm & Tổng kết ≥100%.</p>
+                    <p class="text-[11px] text-slate-600 dark:text-slate-400">Dán đường link Web App (<code class="font-mono text-amber-800 dark:text-amber-300">https://script.google.com/macros/s/.../exec</code>) vào ô dưới để tự động kéo ngành hàng, Trả chậm, Tổng kết ≥100% và Lịch sử 45 ngày.</p>
                     <input id="appsScriptUrlInput" type="url" value="https://script.google.com/macros/s/AKfycbwvQ77k6Y8kaKG86GyQD2_vxQSwsHHAM6lhZzpkWHO6_vBCvexkzo89mIHIw9D9x6px/exec" placeholder="https://script.google.com/macros/s/.../exec"
                         class="w-full p-2.5 font-mono text-[11px] bg-white dark:bg-slate-950 border border-amber-300 dark:border-amber-700 rounded-xl text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-500">
                     <div class="flex gap-2">
@@ -865,7 +856,7 @@
             deferredInstallPrompt = null;
         }
 
-        // Dữ liệu gốc mặc định (tự động cập nhật linh động khi đồng bộ tháng mới)
+        // Dữ liệu gốc mặc định
         const INITIAL_STATE = {
             daysPassed: 26,
             daysInMonth: 30,
@@ -944,7 +935,6 @@
         let lastDriveRawJson = '';
         let isSyncingDrive = false;
 
-        // Lấy ngày hiện tại và tổng số ngày thực tế của tháng hiện tại
         function getTodayProgressDefaults() {
             const now = new Date();
             const day = now.getDate();
@@ -953,12 +943,10 @@
             return { day, daysInMonth, monthPrefix };
         }
 
-        // Tính số ngành hàng đã đạt >= 100% lũy kế thực tế
         function countActualCompleted100(itemsList) {
             return (itemsList || []).filter(it => it.target > 0 && Number(it.curr || 0) >= Number(it.target)).length;
         }
 
-        // Tạo dữ liệu mẫu đồng đội (bao gồm Doanh thu QĐ, Tỷ lệ Trả chậm cuối sheet & Số ngành đạt >=100%)
         function buildDefaultSampleTeam(items, myRevenue, myTarget) {
             const peers = [
                 { id: '101804', name: 'Phạm Hiền Diệu', revFactor: 1.24, catSeed: 1.22, instRate: 44.20, comp100: 8 },
@@ -1038,7 +1026,6 @@
             return parts.slice(-2).join(' ');
         }
 
-        // Luôn ghép dữ liệu mới nhất của Thuận (168806) vào danh sách team để xếp hạng nhảy theo thời gian thực
         function getLiveTeamMembers() {
             if (!appState.teamRanking || !Array.isArray(appState.teamRanking.members) || appState.teamRanking.members.length === 0) {
                 appState.teamRanking = buildDefaultSampleTeam(appState.items, appState.currTotalRevenue, appState.totalTarget);
@@ -1116,7 +1103,6 @@
             return 0;
         }
 
-        // Tính hạng hiện tại & chính xác số cần thêm để vượt người đứng ngay trên
         function computeRankMetrics(entries, unit) {
             const total = entries.length;
             if (total === 0) return { rank: 1, total: 1, sorted: [], needToNext: 0, nextRank: 1, nextPeer: null, top1: null, leadOverSecond: 0, secondPeer: null, isTiedTop1: false };
@@ -1218,13 +1204,6 @@
             return computeRankMetrics(entries, item.unit);
         }
 
-        function formatUnitSuffix(unit) {
-            if (unit === 'Tr.đ') return ' tr';
-            if (unit === '%') return '%';
-            if (unit === 'Ngành') return ' ngành';
-            return ' SL';
-        }
-
         function formatMetricVal(val, unit) {
             if (unit === '%') {
                 return Number(val || 0).toLocaleString('vi-VN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '%';
@@ -1256,7 +1235,6 @@
                 : `🏅 Hạng ${rankInfo.rank}/${rankInfo.total} • Cần +${needStr} để lên Hạng ${rankInfo.nextRank} (${peerShort})`;
         }
 
-        // --- HÀM CHUẨN HÓA & ĐỒNG NGHĨA ---
         function normalizeText(str) {
             return String(str || '')
                 .normalize('NFD')
@@ -1424,7 +1402,102 @@
             return window.location.protocol === 'blob:' || window.location.origin === 'null';
         }
 
-        async function syncFromGoogleDrive(silent = false) {
+        // --- ĐỒNG BỘ LỊCH SỬ LÊN/XUỐNG TAB 'APP_HISTORY_LOG' TRÊN GOOGLE SHEETS ---
+        function mergeCloudHistoryIntoLocal(cloudEntries) {
+            if (!Array.isArray(cloudEntries) || cloudEntries.length === 0) return false;
+            const validCloud = pruneOldHistory(cloudEntries);
+            if (validCloud.length === 0) return false;
+
+            const mergedMap = new Map();
+            validCloud.forEach(item => {
+                mergedMap.set(item.id, item);
+            });
+            historyLog.forEach(localItem => {
+                if (!mergedMap.has(localItem.id)) {
+                    const sameAutoDay = localItem.id.indexOf('manual_') === -1 && validCloud.some(c =>
+                        c.id.indexOf('manual_') === -1 &&
+                        c.daysPassed === localItem.daysPassed &&
+                        (c.monthPrefix || 'T11') === (localItem.monthPrefix || 'T11')
+                    );
+                    if (!sameAutoDay) {
+                        mergedMap.set(localItem.id, localItem);
+                    }
+                }
+            });
+
+            const combined = pruneOldHistory(Array.from(mergedMap.values()))
+                .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+            if (combined.length > 0) {
+                historyLog = combined;
+                saveHistory(historyLog);
+                return true;
+            }
+            return false;
+        }
+
+        async function syncHistoryEntryToCloud(entry) {
+            if (!appsScriptUrl || !appsScriptUrl.startsWith('http') || isPreviewSandboxEnv()) return;
+            try {
+                await fetch(appsScriptUrl, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action: 'save_history', entry })
+                });
+            } catch (e) {}
+        }
+
+        async function deleteCloudHistoryRemote(id) {
+            if (!appsScriptUrl || !appsScriptUrl.startsWith('http') || isPreviewSandboxEnv()) return;
+            try {
+                await fetch(appsScriptUrl, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action: 'delete_history', id })
+                });
+            } catch (e) {}
+        }
+
+        async function pushAllLocalHistoryToCloud() {
+            if (!appsScriptUrl || !appsScriptUrl.startsWith('http')) {
+                showToast("Chưa cấu hình link Apps Script!");
+                return;
+            }
+            if (isPreviewSandboxEnv()) {
+                showToast("Hãy mở trên link GitHub Pages để đẩy lịch sử lên Google Sheets!");
+                return;
+            }
+            const validEntries = pruneOldHistory(historyLog);
+            if (validEntries.length === 0) {
+                showToast("Không có bản ghi lịch sử nào để đẩy!");
+                return;
+            }
+            showToast(`Đang đẩy ${validEntries.length} mốc lịch sử lên tab APP_HISTORY_LOG...`);
+            try {
+                await fetch(appsScriptUrl, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action: 'bulk_save_history', entries: validEntries })
+                });
+                showToast(`Đã gửi ${validEntries.length} mốc lịch sử lên Google Sheets!`);
+            } catch (e) {
+                showToast("Lỗi khi đẩy lịch sử lên Google Sheets!");
+            }
+        }
+
+        async function pullHistoryFromDrive() {
+            const icon = document.getElementById('pullHistoryIcon');
+            if (icon) icon.classList.add('animate-spin');
+            await syncFromGoogleDrive(false, true);
+            if (icon) icon.classList.remove('animate-spin');
+            if (!document.getElementById('historyModal').classList.contains('hidden')) {
+                renderHistoryModal();
+            }
+        }
+
+        async function syncFromGoogleDrive(silent = false, onlyHistoryToast = false) {
             if (isSyncingDrive) return;
             if (!appsScriptUrl || !appsScriptUrl.startsWith('http')) {
                 if (!silent) {
@@ -1447,7 +1520,7 @@
             const icon2 = document.getElementById('syncDriveMobileIcon');
             if (icon1) icon1.classList.add('animate-spin');
             if (icon2) icon2.classList.add('animate-spin');
-            if (!silent) showToast("Đang kéo dữ liệu mới nhất từ Google Drive...");
+            if (!silent) showToast(onlyHistoryToast ? "Đang tải lịch sử từ Google Sheets..." : "Đang kéo dữ liệu & lịch sử mới nhất từ Google Drive...");
 
             try {
                 const sep = appsScriptUrl.includes('?') ? '&' : '?';
@@ -1473,6 +1546,13 @@
                 const debugBox = document.getElementById('driveDebugBox');
                 if (debugBox) debugBox.value = lastDriveRawJson;
 
+                // Gộp lịch sử từ Cloud Sheet (APP_HISTORY_LOG) trước khi áp số liệu
+                let cloudHistCount = 0;
+                if (Array.isArray(parsedJson.history_cloud)) {
+                    cloudHistCount = parsedJson.history_cloud.length;
+                    mergeCloudHistoryIntoLocal(parsedJson.history_cloud);
+                }
+
                 const diagEl = document.getElementById('driveSyncDiagSummary');
                 if (diagEl) {
                     const src = parsedJson.debug_source_sheet || 'Không rõ';
@@ -1480,12 +1560,15 @@
                     const total = Array.isArray(parsedJson.categories) ? parsedJson.categories.length : '?';
                     const instTxt = parsedJson.ty_le_tra_cham !== undefined && parsedJson.ty_le_tra_cham !== null ? `${parsedJson.ty_le_tra_cham}%` : '--';
                     const compTxt = parsedJson.nganh_dat_100 !== undefined && parsedJson.nganh_dat_100 !== null ? `${parsedJson.nganh_dat_100}` : '--';
-                    diagEl.innerHTML = `<strong>Nguồn:</strong> ${src} • <strong>Khớp:</strong> ${matched}/${total} • <strong>Trả chậm:</strong> ${instTxt} • <strong>Đạt ≥100%:</strong> ${compTxt}`;
+                    diagEl.innerHTML = `<strong>Nguồn:</strong> ${src} • <strong>Khớp:</strong> ${matched}/${total} • <strong>Trả chậm:</strong> ${instTxt} • <strong>Đạt ≥100%:</strong> ${compTxt} • <strong>Lịch sử Cloud:</strong> ${cloudHistCount} mốc`;
                     diagEl.classList.remove('hidden');
                 }
 
                 closeSettingsModal();
                 applyJsonPayload(parsedJson, "Đồng bộ từ Google Drive");
+                if (onlyHistoryToast) {
+                    showToast(`Đã tải ${historyLog.length} mốc lịch sử từ Google Sheets!`);
+                }
             } catch (err) {
                 const diagEl = document.getElementById('driveSyncDiagSummary');
                 const isSandbox = isPreviewSandboxEnv();
@@ -1605,7 +1688,7 @@
             showToast("Đã đặt lại toàn bộ dấu tick ca!");
         }
 
-        // --- LỊCH SỬ LƯU TRỮ 45 NGÀY ---
+        // --- LỊCH SỬ LƯU TRỮ 45 NGÀY (LOCAL + CLOUD SHEETS) ---
         function isCorruptedHistoryEntry(entry) {
             if (!entry || !entry.data || typeof entry.data !== 'object') return true;
             const keys = Object.keys(entry.data);
@@ -1691,7 +1774,7 @@
             if (el2) el2.textContent = count;
         }
 
-        function recordHistorySnapshot(customNote, isManual = false) {
+        function recordHistorySnapshot(customNote, isManual = false, pushCloud = true) {
             const now = new Date();
             const pad = n => String(n).padStart(2, '0');
             const timeStr = `${pad(now.getHours())}:${pad(now.getMinutes())} - ${pad(now.getDate())}/${pad(now.getMonth() + 1)}`;
@@ -1699,6 +1782,7 @@
             const changes = [];
             const refBaseline = resolveCompareBaseline();
             const daysInMonth = appState.daysInMonth || 30;
+            const mPref = appState.monthPrefix || 'T11';
 
             appState.items.forEach(it => {
                 snapData[it.name] = it.curr;
@@ -1717,13 +1801,17 @@
                 changes.unshift(customNote);
             }
 
+            const entryId = isManual
+                ? `manual_${Date.now()}`
+                : `cloud_${mPref}_d${appState.daysPassed}_${now.getFullYear()}`;
+
             const entry = {
-                id: 'snap_' + Date.now(),
+                id: entryId,
                 timestamp: Date.now(),
                 dateLabel: `Ngày ${appState.daysPassed}/${daysInMonth} (${timeStr})`,
                 daysPassed: appState.daysPassed,
                 daysInMonth: daysInMonth,
-                monthPrefix: appState.monthPrefix || 'T11',
+                monthPrefix: mPref,
                 totalTarget: appState.totalTarget,
                 currTotalRevenue: appState.currTotalRevenue,
                 revDelta: Number((appState.currTotalRevenue - refBaseline.totalRevenue).toFixed(2)),
@@ -1733,15 +1821,19 @@
 
             const filtered = isManual
                 ? historyLog
-                : historyLog.filter(h => !(h.daysPassed === appState.daysPassed && (h.monthPrefix || 'T11') === (appState.monthPrefix || 'T11')));
+                : historyLog.filter(h => !(h.id.indexOf('manual_') === -1 && h.daysPassed === appState.daysPassed && (h.monthPrefix || 'T11') === mPref));
             historyLog = pruneOldHistory([entry, ...filtered]);
             saveHistory(historyLog);
+
+            if (pushCloud) {
+                syncHistoryEntryToCloud(entry);
+            }
         }
 
         function saveManualSnapshot() {
-            recordHistorySnapshot('Lưu thủ công', true);
+            recordHistorySnapshot('Lưu thủ công', true, true);
             renderHistoryModal();
-            showToast("Đã lưu mốc hiện tại vào Lịch sử 45 ngày!");
+            showToast("Đã lưu mốc hiện tại & đẩy lên Google Sheets!");
         }
 
         function openHistoryModal() {
@@ -1822,6 +1914,7 @@
                 selectedHistoryId = historyLog.length > 0 ? historyLog[0].id : null;
             }
             saveHistory(historyLog);
+            deleteCloudHistoryRemote(id);
             renderHistoryModal();
             showToast("Đã xóa bản ghi lịch sử!");
         }
@@ -1864,12 +1957,18 @@
                 const deltaHtml = entry.revDelta !== 0
                     ? `<span class="text-[11px] font-bold ${entry.revDelta > 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600'}">${dSign}${Number(entry.revDelta || 0).toLocaleString('vi-VN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} tr</span>`
                     : `<span class="text-[11px] text-slate-400">0,00 tr</span>`;
+                const cloudTag = (entry.id.startsWith('cloud_') || entry.id.startsWith('manual_'))
+                    ? `<span class="text-[10px] px-1.5 py-0.2 rounded bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300 font-semibold">☁️ Cloud</span>`
+                    : '';
 
                 return `
                 <div onclick="selectHistoryEntry('${entry.id}')"
                     class="cursor-pointer p-3 rounded-xl border transition ${isSelected ? 'bg-sky-50 dark:bg-sky-950/50 border-sky-400 shadow-2xs' : 'bg-white dark:bg-slate-950 border-slate-200 dark:border-slate-800 hover:bg-slate-50'}">
                     <div class="flex items-center justify-between gap-2">
-                        <span class="font-bold text-xs text-slate-900 dark:text-white">${entry.dateLabel}</span>
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            <span class="font-bold text-xs text-slate-900 dark:text-white">${entry.dateLabel}</span>
+                            ${cloudTag}
+                        </div>
                         <button type="button" onclick="deleteHistoryEntry('${entry.id}', event)" title="Xóa bản ghi" class="text-slate-400 hover:text-rose-600 p-1">
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                         </button>
@@ -2266,7 +2365,7 @@
                 }).join('');
             }
 
-            // 2. Render Installment Rate (TRẢ CHẬM cuối sheet) Leaderboard
+            // 2. Render Installment Rate Leaderboard
             const instRank = calcInstallmentRankInfo();
             const myInst = Number(appState.myInstallmentRate || 0);
             const instSumEl = document.getElementById('teamInstMySummary');
@@ -2321,7 +2420,7 @@
                 }).join('');
             }
 
-            // 3. Render Completed Categories >= 100% (Tổng kết Ngành Hàng đạt trên 100%)
+            // 3. Render Completed Categories >= 100%
             const compRank = calcCompleted100RankInfo();
             const actualLocalComp = countActualCompleted100(appState.items);
             const myComp = (typeof appState.myCompleted100Override === 'number' && appState.myCompleted100Override > 0)
@@ -2629,7 +2728,6 @@
                 revDeltaEl.className = "text-[11px] text-slate-400 mt-0.5 truncate";
             }
 
-            // Lưu ý nhỏ cần thêm bao nhiêu doanh thu để lên hạng tiếp theo
             const revRankNoteEl = document.getElementById('kpiRevRankNote');
             if (revRankNoteEl) {
                 const revRank = calcRevenueRankInfo();
@@ -2639,7 +2737,6 @@
                     : 'mt-1.5 w-full text-left text-[10px] leading-snug font-semibold px-2 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-800 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/70 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition';
             }
 
-            // KPI Trả Chậm (cuối sheet) & Xếp hạng
             const instInput = document.getElementById('installmentRateInput');
             if (instInput) instInput.value = Number(appState.myInstallmentRate || 0).toFixed(2);
             const instRank = calcInstallmentRankInfo();
@@ -2650,7 +2747,6 @@
                 instNote.textContent = formatRankHintShort(instRank, '%', false);
             }
 
-            // KPI Tổng kết Ngành Hàng đạt >= 100% lũy kế
             const actualComp100Local = countActualCompleted100(appState.items);
             const comp100Count = (typeof appState.myCompleted100Override === 'number' && appState.myCompleted100Override > 0)
                 ? appState.myCompleted100Override
@@ -2913,7 +3009,6 @@
                         </div>
                     </div>
 
-                    <!-- Lưu ý nhỏ hạng hiện tại & số cần thêm để lên hạng tiếp theo -->
                     <button type="button" onclick="openCategoryPeerViewByStt(${item.stt})" class="w-full text-left px-2.5 py-1.5 rounded-xl border text-[11px] font-semibold flex items-center justify-between gap-2 hover:brightness-95 transition ${rankPillCls}">
                         <span class="truncate">${rankNoteText}</span>
                         <span class="text-[10px] opacity-75 shrink-0">So sánh ›</span>
@@ -3140,7 +3235,6 @@
                 appState.daysInMonth = today.daysInMonth;
             }
 
-            // Nhận Tỷ lệ Trả Chậm cuối sheet & Tổng kết số ngành đạt >= 100%
             if (parsedJson.ty_le_tra_cham !== undefined && parsedJson.ty_le_tra_cham !== null && !isNaN(Number(parsedJson.ty_le_tra_cham)) && Number(parsedJson.ty_le_tra_cham) > 0) {
                 appState.myInstallmentRate = Number(Number(parsedJson.ty_le_tra_cham).toFixed(2));
             }
@@ -3157,7 +3251,6 @@
                 appState.myCompleted100Override = null;
             }
 
-            // Tiếp nhận bảng xếp hạng nhân viên thực tế từ Drive / JSON nếu có
             if (Array.isArray(parsedJson.team_ranking) && parsedJson.team_ranking.length > 0) {
                 const seenPeerIds = new Set();
                 const cleanedMembers = [];
@@ -3301,7 +3394,7 @@
                             }
                         }
                         saveState();
-                        recordHistorySnapshot(sourceTag, false);
+                        recordHistorySnapshot(sourceTag, false, true);
                         closePasteModal();
                         setFilter('all');
 
@@ -3347,7 +3440,7 @@
                         }
                     });
                     saveState();
-                    recordHistorySnapshot(sourceTag, false);
+                    recordHistorySnapshot(sourceTag, false, true);
                     closePasteModal();
                     setFilter('all');
                     showToast(`Đã đồng bộ ${validCats.length} mục khớp từ Drive (${updatedCount} mục thay đổi)!`);
@@ -3363,7 +3456,7 @@
             let updatedCount = 0;
 
             Object.entries(payloadMap).forEach(([key, rawVal]) => {
-                if (['ngay_da_chay', 'tong_ngay_thang', 'doanh_thu_lk', 'tong_target', 'categories', 'thang_prefix', 'ty_le_tra_cham', 'doanh_thu_tra_cham', 'nganh_dat_100', 'team_ranking'].includes(key)) return;
+                if (['ngay_da_chay', 'tong_ngay_thang', 'doanh_thu_lk', 'tong_target', 'categories', 'thang_prefix', 'ty_le_tra_cham', 'doanh_thu_tra_cham', 'nganh_dat_100', 'team_ranking', 'history_cloud'].includes(key)) return;
                 const val = Number(rawVal);
                 if (isNaN(val) || val < 0) return;
 
@@ -3393,7 +3486,7 @@
             }
 
             saveState();
-            recordHistorySnapshot(sourceTag, false);
+            recordHistorySnapshot(sourceTag, false, true);
             closePasteModal();
             setFilter('all');
             showToast(updatedCount > 0
