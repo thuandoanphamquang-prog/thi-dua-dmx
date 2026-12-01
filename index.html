@@ -6,12 +6,13 @@
     <title>Theo Dõi Thi Đua — Đoàn Phạm Quang Thuận (168806)</title>
     
     <!-- PWA & Mobile App Meta Tags -->
-    <meta name="theme-color" content="#0d1b2e">
+    <meta name="theme-color" content="#0052cc">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Thi Đua ĐMX">
-    <link id="appleTouchIcon" rel="apple-touch-icon" href="">
+    <meta name="apple-mobile-web-app-title" content="Đổ Số Cá Nhân">
+    <link id="appFavicon" rel="icon" type="image/png" href="anhok.png">
+    <link id="appleTouchIcon" rel="apple-touch-icon" href="anhok.png">
     <link id="pwaManifestLink" rel="manifest" href="">
 
     <script src="https://cdn.tailwindcss.com"></script>
@@ -784,47 +785,163 @@
     </div>
 
     <script>
-        // --- KHỞI TẠO CHUẨN PWA (ICON + MANIFEST + INSTALL PROMPT) ---
+        // --- KHỞI TẠO CHUẨN PWA (ICON ĐIỆN MÁY XANH - ĐỔ SỐ CÁ NHÂN + MANIFEST + INSTALL PROMPT) ---
         let deferredInstallPrompt = null;
 
-        function initPwaSupport() {
+        function buildDmxPersonalIconSvg() {
+            return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                <defs>
+                    <linearGradient id="dmxBlueBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#1a8cff"/>
+                        <stop offset="55%" stop-color="#005ce6"/>
+                        <stop offset="100%" stop-color="#003cb3"/>
+                    </linearGradient>
+                    <linearGradient id="dmxYellowPill" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#fff033"/>
+                        <stop offset="100%" stop-color="#ffd000"/>
+                    </linearGradient>
+                    <linearGradient id="chartBarGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+                        <stop offset="0%" stop-color="#005ce6"/>
+                        <stop offset="100%" stop-color="#66b3ff"/>
+                    </linearGradient>
+                </defs>
+                <!-- Nền xanh dương bo góc -->
+                <rect width="512" height="512" rx="112" fill="url(#dmxBlueBg)"/>
+                <circle cx="430" cy="340" r="170" fill="#0047b3" opacity="0.55"/>
+
+                <!-- Logo tròn vàng & chữ Điện máy XANH góc trên phải -->
+                <circle cx="305" cy="68" r="32" fill="#ffe600"/>
+                <circle cx="307" cy="52" r="5.5" fill="#111"/>
+                <rect x="296" y="59" width="8" height="8" fill="#111"/>
+                <rect x="305" y="61" width="8" height="8" fill="#111"/>
+                <rect x="314" y="63" width="8" height="8" fill="#111"/>
+                <rect x="299" y="69" width="8" height="8" fill="#111"/>
+                <rect x="291" y="77" width="8" height="8" fill="#111"/>
+                <rect x="306" y="78" width="8" height="8" fill="#111"/>
+                <text x="346" y="61" font-family="Arial, sans-serif" font-style="italic" font-weight="800" font-size="22" fill="#ffffff">Điện máy</text>
+                <text x="344" y="92" font-family="Arial, sans-serif" font-style="italic" font-weight="900" font-size="35" fill="#ffe600">XANH</text>
+
+                <!-- 2 tia nhấn vàng góc trên trái -->
+                <rect x="64" y="88" width="44" height="12" rx="6" transform="rotate(35 64 88)" fill="#ffe600"/>
+                <rect x="108" y="60" width="38" height="11" rx="5.5" transform="rotate(62 108 60)" fill="#ffe600"/>
+
+                <!-- Bảng hồ sơ cá nhân nghiêng nhẹ -->
+                <g transform="rotate(-7 195 235)">
+                    <rect x="68" y="102" width="246" height="275" rx="30" fill="#0044aa"/>
+                    <rect x="76" y="106" width="234" height="264" rx="26" fill="#f8fbff"/>
+                    <!-- Kẹp đầu bảng -->
+                    <rect x="148" y="86" width="90" height="32" rx="14" fill="#1a75ff"/>
+                    <circle cx="193" cy="92" r="11" fill="#0052cc"/>
+                    <!-- Avatar tròn -->
+                    <circle cx="144" cy="176" r="36" fill="#005ce6"/>
+                    <circle cx="144" cy="165" r="13" fill="#ffffff"/>
+                    <path d="M120 202 C120 185, 168 185, 168 202 Z" fill="#ffffff"/>
+                    <!-- 3 dòng mô tả bên phải avatar -->
+                    <rect x="196" y="152" width="90" height="12" rx="6" fill="#99c2ff"/>
+                    <rect x="196" y="172" width="82" height="12" rx="6" fill="#99c2ff"/>
+                    <rect x="196" y="192" width="66" height="12" rx="6" fill="#99c2ff"/>
+                    <!-- Khung Doanh số cá nhân 98% -->
+                    <rect x="94" y="226" width="198" height="104" rx="18" fill="#eef5ff" stroke="#cce0ff" stroke-width="3"/>
+                    <text x="193" y="250" font-family="Arial, sans-serif" font-weight="800" font-size="14" fill="#0044aa" text-anchor="middle">DOANH SỐ CÁ NHÂN</text>
+                    <!-- Cúp vàng -->
+                    <path d="M114 264 H150 V284 C150 296, 114 296, 114 284 Z" fill="#ffb800"/>
+                    <rect x="127" y="294" width="10" height="12" fill="#e69900"/>
+                    <rect x="118" y="305" width="28" height="8" rx="4" fill="#ffb800"/>
+                    <!-- Số 98% -->
+                    <text x="222" y="312" font-family="Arial, sans-serif" font-weight="900" font-size="56" fill="#0047b3" text-anchor="middle">98%</text>
+                </g>
+
+                <!-- Biểu đồ cột tăng trưởng & mũi tên vàng -->
+                <rect x="318" y="284" width="44" height="86" rx="10" fill="url(#chartBarGrad)"/>
+                <rect x="372" y="254" width="44" height="116" rx="10" fill="url(#chartBarGrad)"/>
+                <rect x="426" y="218" width="44" height="152" rx="10" fill="url(#chartBarGrad)"/>
+                <path d="M312 248 Q376 226 424 166 L406 156 L456 144 L452 194 L436 182 Q384 246 312 248 Z" fill="#ffe600"/>
+
+                <!-- Dải vàng nổi bật dưới cùng: ĐỔ SỐ CÁ NHÂN -->
+                <g transform="rotate(-4 256 420)">
+                    <rect x="18" y="352" width="476" height="126" rx="63" fill="#003380" opacity="0.35"/>
+                    <rect x="16" y="346" width="476" height="126" rx="63" fill="url(#dmxYellowPill)"/>
+                    <!-- Huy hiệu tròn trái -->
+                    <circle cx="84" cy="409" r="46" fill="#ffe600" stroke="#e6b800" stroke-width="4"/>
+                    <circle cx="87" cy="386" r="8" fill="#111"/>
+                    <rect x="70" y="396" width="11" height="11" fill="#111"/>
+                    <rect x="83" y="399" width="11" height="11" fill="#111"/>
+                    <rect x="96" y="402" width="11" height="11" fill="#111"/>
+                    <rect x="74" y="411" width="11" height="11" fill="#111"/>
+                    <rect x="63" y="423" width="11" height="11" fill="#111"/>
+                    <rect x="85" y="424" width="11" height="11" fill="#111"/>
+                    <!-- Chữ ĐỔ SỐ CÁ NHÂN -->
+                    <text x="294" y="404" font-family="Arial, sans-serif" font-style="italic" font-weight="900" font-size="48" fill="#0044aa" text-anchor="middle">ĐỔ SỐ</text>
+                    <text x="294" y="454" font-family="Arial, sans-serif" font-style="italic" font-weight="900" font-size="48" fill="#0044aa" text-anchor="middle">CÁ NHÂN</text>
+                </g>
+            </svg>`;
+        }
+
+        function renderSvgToPngDataUrl(svgDataUrl, size) {
+            return new Promise((resolve) => {
+                const img = new Image();
+                img.onload = () => {
+                    try {
+                        const canvas = document.createElement('canvas');
+                        canvas.width = size;
+                        canvas.height = size;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, size, size);
+                        resolve(canvas.toDataURL('image/png'));
+                    } catch (e) {
+                        resolve(svgDataUrl);
+                    }
+                };
+                img.onerror = () => resolve(svgDataUrl);
+                img.src = svgDataUrl;
+            });
+        }
+
+        async function initPwaSupport() {
             try {
-                const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-                    <defs>
-                        <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#0d1b2e"/>
-                            <stop offset="100%" stop-color="#1e3a5f"/>
-                        </linearGradient>
-                        <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#fcd34d"/>
-                            <stop offset="100%" stop-color="#f59e0b"/>
-                        </linearGradient>
-                    </defs>
-                    <rect width="512" height="512" rx="112" fill="url(#bg)"/>
-                    <rect x="36" y="36" width="440" height="440" rx="88" fill="none" stroke="url(#gold)" stroke-width="10" stroke-opacity="0.35"/>
-                    <text x="256" y="215" font-family="Arial, sans-serif" font-weight="900" font-size="112" fill="url(#gold)" text-anchor="middle">ĐMX</text>
-                    <text x="256" y="315" font-family="Arial, sans-serif" font-weight="800" font-size="64" fill="#ffffff" text-anchor="middle">3797</text>
-                    <rect x="126" y="355" width="260" height="44" rx="22" fill="#10b981"/>
-                    <text x="256" y="385" font-family="Arial, sans-serif" font-weight="700" font-size="26" fill="#ffffff" text-anchor="middle">THI ĐUA CÁ NHÂN</text>
-                </svg>`;
-                const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+                const svgIcon = buildDmxPersonalIconSvg();
+                const svgDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+
+                // Tạo ảnh PNG chuẩn 192x192 & 512x512 để Chrome Android bắt buộc hiển thị icon khi cài ra màn hình chính
+                const [png192, png512] = await Promise.all([
+                    renderSvgToPngDataUrl(svgDataUrl, 192),
+                    renderSvgToPngDataUrl(svgDataUrl, 512)
+                ]);
 
                 const appleIcon = document.getElementById('appleTouchIcon');
-                if (appleIcon) appleIcon.href = iconUrl;
+                const favIcon = document.getElementById('appFavicon');
+                if (appleIcon) appleIcon.href = png512;
+                if (favIcon) favIcon.href = png192;
+
+                // Kiểm tra xem nếu người dùng có upload file ảnh gốc "anhok.png" lên cùng thư mục GitHub thì ưu tiên dùng luôn
+                const iconsArray = [
+                    { src: png192, sizes: "192x192", type: "image/png", purpose: "any maskable" },
+                    { src: png512, sizes: "512x512", type: "image/png", purpose: "any maskable" }
+                ];
+
+                try {
+                    const checkCustomImg = await fetch('anhok.png', { method: 'HEAD' });
+                    if (checkCustomImg && checkCustomImg.ok) {
+                        const absPngUrl = new URL('anhok.png', window.location.href).href;
+                        if (appleIcon) appleIcon.href = absPngUrl;
+                        if (favIcon) favIcon.href = absPngUrl;
+                        iconsArray.unshift(
+                            { src: absPngUrl, sizes: "192x192", type: "image/png", purpose: "any maskable" },
+                            { src: absPngUrl, sizes: "512x512", type: "image/png", purpose: "any maskable" }
+                        );
+                    }
+                } catch (e) {}
 
                 const manifestObj = {
-                    name: "Thi Đua Ngành Hàng — ĐMX 3797",
-                    short_name: "Thi Đua ĐMX",
+                    name: "Đổ Số Cá Nhân — ĐMX 3797",
+                    short_name: "Đổ Số Cá Nhân",
                     description: "Theo dõi tiến độ thi đua ngành hàng cá nhân - Đoàn Phạm Quang Thuận (168806)",
                     start_url: window.location.href,
                     display: "standalone",
-                    background_color: "#0d1b2e",
-                    theme_color: "#0d1b2e",
+                    background_color: "#0052cc",
+                    theme_color: "#0052cc",
                     orientation: "portrait-primary",
-                    icons: [
-                        { src: iconUrl, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
-                        { src: iconUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
-                    ]
+                    icons: iconsArray
                 };
 
                 const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
