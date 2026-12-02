@@ -3406,10 +3406,11 @@
             if (Array.isArray(parsedJson.categories) && parsedJson.categories.length > 0) {
                 const validCats = parsedJson.categories.filter(cat => {
                     const cn = String(cat.name || '').trim().toUpperCase();
-                    return cn && cn !== 'LŨY KẾ' && cn !== 'LUỸ KẾ' && cn !== 'TARGET' && cn !== 'MỤC TIÊU';
+                    return cn && cn !== 'LŨY KẾ' && cn !== 'LUỸ KẾ' && cn !== 'TARGET' && cn !== 'MỤC TIÊU' && cn !== 'TỔNG' && cn !== 'TỔNG CỘNG';
                 });
 
-                if (validCats.length >= 25) {
+                // Cho phép cập nhật trọn bộ danh sách ngành hàng động theo sheet TARGET (dù tháng mới có ít ngành hơn)
+                if (validCats.length >= 5) {
                     const newItems = [];
                     let updatedCount = 0;
                     let matchedDriveCount = 0;
@@ -3442,7 +3443,7 @@
                         }
 
                         const newTarget = Number(cat.target);
-                        const cleanTarget = (!isNaN(newTarget) && newTarget > 0)
+                        const cleanTarget = (!isNaN(newTarget) && newTarget >= 0)
                             ? Number(newTarget.toFixed(2))
                             : (existingItem ? existingItem.target : 0);
                         const cleanUnit = (cat.unit === 'SL' || cat.unit === 'Tr.đ')
