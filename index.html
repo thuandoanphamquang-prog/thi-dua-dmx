@@ -127,10 +127,10 @@
             <div class="min-w-0">
                 <div class="flex items-center gap-1.5 flex-wrap">
                     <span class="bg-gradient-to-r from-amber-300 to-amber-500 text-slate-950 text-[10px] sm:text-xs font-extrabold px-2 py-0.5 rounded-md uppercase tracking-wider">ĐMX 3797</span>
-                    <span id="badgeDate" class="bg-sky-500/20 border border-sky-400/30 text-sky-200 text-[11px] sm:text-xs font-medium px-2 py-0.5 rounded-full">Ngày 26/30 • Còn 4 ngày</span>
+                    <span id="badgeDate" class="bg-sky-500/20 border border-sky-400/30 text-sky-200 text-[11px] sm:text-xs font-medium px-2 py-0.5 rounded-full">Ngày 2/31 • Còn 29 ngày</span>
                     <span id="badgeLastSync" class="bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 text-[10px] sm:text-xs font-medium px-2 py-0.5 rounded-full hidden">Đổ số: --</span>
                 </div>
-                <h1 id="mainHeaderTitle" class="text-base sm:text-xl font-bold mt-1 tracking-tight truncate">Thi Đua 39 Ngành — Thuận (168806)</h1>
+                <h1 id="mainHeaderTitle" class="text-base sm:text-xl font-bold mt-1 tracking-tight truncate">Thi Đua Ngành Hàng — Thuận (168806)</h1>
             </div>
 
             <!-- Action Buttons -->
@@ -152,19 +152,16 @@
                     Form Ca
                 </button>
 
-                <!-- Install PWA Button -->
                 <button type="button" id="installPwaHeaderBtn" onclick="installNativePwa()" title="Cài App ra màn hình chính" class="hidden min-w-[40px] min-h-[40px] inline-flex items-center gap-1.5 px-2.5 py-2 bg-amber-400/20 hover:bg-amber-400/30 active:scale-95 text-amber-300 rounded-xl border border-amber-400/30 text-xs font-bold transition">
                     <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
                     <span class="hidden md:inline">Cài App</span>
                 </button>
 
-                <!-- Dark Mode Toggle -->
                 <button type="button" onclick="toggleDarkMode()" title="Đổi giao diện Sáng / Tối" class="min-w-[40px] min-h-[40px] inline-flex items-center justify-center p-2 bg-white/10 hover:bg-white/20 active:scale-95 text-amber-300 rounded-xl border border-white/15 transition">
                     <svg id="themeIconSun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
                     <svg id="themeIconMoon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
                 </button>
 
-                <!-- Settings / Backup Modal Trigger -->
                 <button type="button" onclick="openSettingsModal()" title="Sao lưu & Tùy chỉnh" class="min-w-[40px] min-h-[40px] inline-flex items-center justify-center p-2 bg-white/10 hover:bg-white/20 active:scale-95 text-slate-200 rounded-xl border border-white/15 transition">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                 </button>
@@ -210,27 +207,25 @@
 
         <!-- KPI Overview Cards (8 Cards) -->
         <section class="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3">
-            <!-- Control Card: Ngày chạy -->
             <div class="bg-white dark:bg-slate-900 rounded-2xl p-3 sm:p-3.5 shadow-xs border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between">
                 <div>
                     <div class="flex items-center gap-1.5 flex-wrap">
                         <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase">Tiến Độ Ngày</span>
-                        <span id="daysLeftPill" class="text-[10px] font-bold bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300 px-1.5 py-0.5 rounded-md">Còn 4 ngày</span>
+                        <span id="daysLeftPill" class="text-[10px] font-bold bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300 px-1.5 py-0.5 rounded-md">Còn 29 ngày</span>
                         <button type="button" id="btnResetTodayDate" onclick="resetToTodayDate()" title="Quay về ngày hiện tại" class="hidden text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-sky-100 dark:bg-sky-900/60 text-sky-700 dark:text-sky-300 hover:bg-sky-200 transition">Hôm nay</button>
                     </div>
                     <div id="todayDateHint" class="text-[10px] text-slate-400 mt-0.5 truncate">Mặc định hôm nay • Sửa để tính thử</div>
                 </div>
                 <div class="flex items-center gap-1.5 mt-2">
                     <label for="daysPassedInput" class="text-xs text-slate-600 dark:text-slate-300 font-medium">Chạy:</label>
-                    <input id="daysPassedInput" type="number" inputmode="numeric" min="1" max="31" value="26" onchange="updateDaysPassed(this.value)"
+                    <input id="daysPassedInput" type="number" inputmode="numeric" min="1" max="31" value="2" onchange="updateDaysPassed(this.value)"
                         class="w-12 text-center font-extrabold text-slate-900 dark:text-white bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl py-1 focus:outline-none focus:ring-2 focus:ring-navy-800">
                     <span class="text-xs font-semibold text-slate-400">/</span>
-                    <input id="daysInMonthInput" type="number" inputmode="numeric" min="28" max="31" value="30" onchange="updateDaysInMonth(this.value)" title="Tổng số ngày trong tháng (28-31)"
+                    <input id="daysInMonthInput" type="number" inputmode="numeric" min="28" max="31" value="31" onchange="updateDaysInMonth(this.value)" title="Tổng số ngày trong tháng (28-31)"
                         class="w-11 text-center font-bold text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl py-1 focus:outline-none focus:ring-2 focus:ring-navy-800">
                 </div>
             </div>
 
-            <!-- KPI 1: Mục tiêu tổng -->
             <div class="bg-white dark:bg-slate-900 rounded-2xl p-3 sm:p-3.5 shadow-xs border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between">
                 <div>
                     <div class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase">Mục Tiêu Tháng</div>
@@ -243,7 +238,6 @@
                 <div id="kpiTargetSub" class="text-[11px] text-slate-400 mt-1">1.617 triệu đồng</div>
             </div>
 
-            <!-- KPI 2: Lũy kế hiện tại -->
             <div class="bg-white dark:bg-slate-900 rounded-2xl p-3 sm:p-3.5 shadow-xs border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between">
                 <div>
                     <div class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase">Lũy Kế Doanh Số</div>
@@ -252,14 +246,13 @@
                             class="w-24 sm:w-28 font-extrabold text-lg sm:text-xl text-navy-800 dark:text-sky-400 bg-transparent border-b border-dashed border-slate-300 dark:border-slate-700 focus:border-navy-800 focus:outline-none">
                         <span class="text-xs font-semibold text-slate-500">tr</span>
                     </div>
-                    <div id="kpiRevDelta" class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 mt-0.5 truncate">+21,07 tr vs Ngày 22/30</div>
+                    <div id="kpiRevDelta" class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 mt-0.5 truncate">+21,07 tr vs Mốc trước</div>
                 </div>
                 <button type="button" id="kpiRevRankNote" onclick="scrollToTeamComparison('revenue')" title="Bấm để xem bảng xếp hạng doanh thu" class="mt-1.5 w-full text-left text-[10px] leading-snug font-semibold px-2 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-800 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/70 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition">
                     🏆 Đang tính hạng...
                 </button>
             </div>
 
-            <!-- KPI 3: Cần chạy mỗi ngày -->
             <div class="bg-white dark:bg-slate-900 rounded-2xl p-3 sm:p-3.5 shadow-xs border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between">
                 <div>
                     <div class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase">Cần Chạy / Ngày</div>
@@ -271,7 +264,6 @@
                 <div id="kpiRemainingTotal" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 truncate">Thiếu: 824,21 tr</div>
             </div>
 
-            <!-- KPI 4: Tỷ lệ dự kiến tháng -->
             <div class="bg-white dark:bg-slate-900 rounded-2xl p-3 sm:p-3.5 shadow-xs border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between">
                 <div>
                     <div class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase">Dự Kiến Đạt</div>
@@ -285,7 +277,6 @@
                 </div>
             </div>
 
-            <!-- KPI 5: Tỷ lệ Trả Chậm -->
             <div class="bg-white dark:bg-slate-900 rounded-2xl p-3 sm:p-3.5 shadow-xs border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between">
                 <div>
                     <div class="flex items-center justify-between gap-1">
@@ -303,7 +294,6 @@
                 </button>
             </div>
 
-            <!-- KPI 6: Tổng kết Ngành Hàng đạt >= 100% lũy kế -->
             <div class="bg-white dark:bg-slate-900 rounded-2xl p-3 sm:p-3.5 shadow-xs border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between">
                 <div>
                     <div class="flex items-center justify-between gap-1">
@@ -321,7 +311,6 @@
                 </button>
             </div>
 
-            <!-- KPI 7: Nhóm tăng số hôm nay -->
             <div class="bg-emerald-50 dark:bg-emerald-950/50 rounded-2xl p-3 sm:p-3.5 shadow-xs border border-emerald-200 dark:border-emerald-800/70 flex flex-col justify-between">
                 <div>
                     <div class="text-[11px] font-bold text-emerald-800 dark:text-emerald-300 uppercase">Nhảy Số Mới</div>
@@ -334,7 +323,7 @@
             </div>
         </section>
 
-        <!-- Highlight Strip: Top Movers + Custom Comparison Reference Selector -->
+        <!-- Highlight Strip -->
         <section id="moversBanner" class="bg-white dark:bg-slate-900 rounded-2xl p-3 sm:p-3.5 shadow-xs border border-slate-200/80 dark:border-slate-800">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                 <div class="flex items-center gap-2 flex-wrap">
@@ -417,7 +406,7 @@
                             <th class="sticky-col-name bg-slate-900 py-3 px-3 min-w-[180px] sm:min-w-[220px] shadow-[2px_0_5px_rgba(0,0,0,0.15)]">Ngành Hàng Thi Đua</th>
                             <th class="py-3 px-2 text-center w-14">ĐVT</th>
                             <th class="py-3 px-3 text-right w-24">Mục Tiêu</th>
-                            <th id="thCompareCol" class="py-3 px-3 text-right w-24">Ngày 22/30</th>
+                            <th id="thCompareCol" class="py-3 px-3 text-right w-24">Mốc Trước</th>
                             <th class="py-3 px-3 text-right w-40 bg-navy-800">Lũy Kế Mới ✎ / Hạng</th>
                             <th class="py-3 px-3 text-right w-28">Thay Đổi</th>
                             <th class="py-3 px-3 text-right w-24">Còn Thiếu</th>
@@ -450,7 +439,6 @@
                 </div>
             </div>
 
-            <!-- Panel 1: Revenue Leaderboard -->
             <div id="teamRevPanel" class="space-y-2.5">
                 <div id="teamRevMySummary" class="p-3 rounded-xl bg-gradient-to-r from-indigo-50 via-sky-50 to-emerald-50/70 dark:from-indigo-950/50 dark:via-sky-950/40 dark:to-emerald-950/30 border border-indigo-200/80 dark:border-indigo-800/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"></div>
                 <div class="overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-xl">
@@ -470,7 +458,6 @@
                 </div>
             </div>
 
-            <!-- Panel 2: Installment Rate Leaderboard -->
             <div id="teamInstPanel" class="hidden space-y-2.5">
                 <div id="teamInstMySummary" class="p-3 rounded-xl bg-gradient-to-r from-purple-50 via-indigo-50 to-sky-50/70 dark:from-purple-950/50 dark:via-indigo-950/40 dark:to-sky-950/30 border border-purple-200/80 dark:border-purple-800/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"></div>
                 <div class="overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-xl">
@@ -489,7 +476,6 @@
                 </div>
             </div>
 
-            <!-- Panel 3: Completed Categories >= 100% -->
             <div id="teamComp100Panel" class="hidden space-y-2.5">
                 <div id="teamComp100MySummary" class="p-3 rounded-xl bg-gradient-to-r from-sky-50 via-emerald-50 to-amber-50/70 dark:from-sky-950/50 dark:via-emerald-950/40 dark:to-amber-950/30 border border-sky-200/80 dark:border-sky-800/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"></div>
                 <div class="overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-xl">
@@ -508,7 +494,6 @@
                 </div>
             </div>
 
-            <!-- Panel 4: Category Position Comparison -->
             <div id="teamCatPanel" class="hidden space-y-3">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div id="teamCatSummaryPills" class="flex items-center gap-1.5 flex-wrap"></div>
@@ -539,10 +524,10 @@
             </div>
         </section>
 
-        <!-- Strategic Category Grouping (4 Tiers) -->
+        <!-- Strategic Category Grouping -->
         <section class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 shadow-xs border border-slate-200/80 dark:border-slate-800">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-3">
-                <h3 id="strategicGroupTitle" class="text-sm font-bold text-slate-800 dark:text-slate-100">Phân Nhóm Chiến Thuật Chạy Số 39 Ngành Hàng</h3>
+                <h3 id="strategicGroupTitle" class="text-sm font-bold text-slate-800 dark:text-slate-100">Phân Nhóm Chiến Thuật Chạy Số Ngành Hàng</h3>
                 <span class="text-xs text-slate-500 dark:text-slate-400">Tự động phân bổ theo % dự kiến & mức cần chạy/ngày</span>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3 text-xs">
@@ -608,7 +593,7 @@
                         </button>
                     </div>
                     <textarea id="geminiPromptBox" rows="5" readonly class="w-full p-2.5 text-xs font-mono bg-white dark:bg-slate-950 border border-sky-200 dark:border-sky-800 rounded-lg text-slate-700 dark:text-slate-300 focus:outline-none">Cập nhật dữ liệu LŨY KẾ mới nhất từ file SK THI ĐUA LUỸ KẾ trên Drive cho Đoàn Phạm Quang Thuận (168806) và xuất duy nhất 1 khối JSON chuẩn (không giải thích thêm) gồm đủ tất cả ngành hàng, tỷ lệ TRẢ CHẬM cuối sheet và Tổng kết ngành hàng đạt >= 100% theo mẫu:
-{"ngay_da_chay": 26, "tong_ngay_thang": 30, "tong_target": 1617.00, "doanh_thu_lk": 830.00, "ty_le_tra_cham": 38.50, "nganh_dat_100": 5, "categories": [{"name": "T11 - CE LG", "target": 113.00, "curr": 48.49, "unit": "Tr.đ"}]}</textarea>
+{"ngay_da_chay": 2, "tong_ngay_thang": 31, "tong_target": 1617.00, "doanh_thu_lk": 45.00, "ty_le_tra_cham": 38.50, "nganh_dat_100": 2, "categories": [{"name": "T12 - CE LG", "target": 113.00, "curr": 14.34, "unit": "Tr.đ"}]}</textarea>
                 </div>
 
                 <div>
@@ -616,7 +601,7 @@
                         <label class="text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wide">Bước 2: Dán khối JSON vào đây</label>
                         <button type="button" onclick="fillSampleUpdate()" class="text-xs font-semibold text-navy-800 dark:text-sky-400 hover:underline py-1">Điền thử JSON ngày tiếp theo</button>
                     </div>
-                    <textarea id="pasteArea" rows="6" placeholder='{"ngay_da_chay": 26, "doanh_thu_lk": 830.00, "ty_le_tra_cham": 38.50, "nganh_dat_100": 5, "categories": [...]}'
+                    <textarea id="pasteArea" rows="6" placeholder='{"ngay_da_chay": 2, "doanh_thu_lk": 45.00, "ty_le_tra_cham": 38.50, "nganh_dat_100": 2, "categories": [...]}'
                         class="w-full p-3 font-mono bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white dark:focus:bg-slate-900"></textarea>
                 </div>
             </div>
@@ -653,7 +638,7 @@
         </div>
     </div>
 
-    <!-- MODAL 3: Lịch Sử Lưu Trữ 45 Ngày (Đồng bộ Cloud Sheet APP_HISTORY_LOG) -->
+    <!-- MODAL 3: Lịch Sử Lưu Trữ 45 Ngày -->
     <div id="historyModal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
         <div class="bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-2xl max-w-4xl w-full shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col max-h-[92vh]">
             <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between gap-2">
@@ -716,7 +701,6 @@
             </div>
 
             <div class="p-4 sm:p-5 overflow-y-auto space-y-4 text-xs">
-                <!-- Google Apps Script Sync URL Config -->
                 <div class="p-3.5 rounded-xl bg-gradient-to-br from-amber-50 to-orange-50/60 dark:from-amber-950/40 dark:to-slate-900 border border-amber-300 dark:border-amber-700/70 space-y-2.5">
                     <div class="flex items-center justify-between gap-2">
                         <div class="font-bold text-amber-950 dark:text-amber-300 flex items-center gap-1.5">
@@ -785,7 +769,7 @@
     </div>
 
     <script>
-        // --- KHỞI TẠO CHUẨN PWA (ICON ĐIỆN MÁY XANH - ĐỔ SỐ CÁ NHÂN + MANIFEST + INSTALL PROMPT) ---
+        // --- KHỞI TẠO CHUẨN PWA ---
         let deferredInstallPrompt = null;
 
         function buildDmxPersonalIconSvg() {
@@ -805,11 +789,8 @@
                         <stop offset="100%" stop-color="#66b3ff"/>
                     </linearGradient>
                 </defs>
-                <!-- Nền xanh dương bo góc -->
                 <rect width="512" height="512" rx="112" fill="url(#dmxBlueBg)"/>
                 <circle cx="430" cy="340" r="170" fill="#0047b3" opacity="0.55"/>
-
-                <!-- Logo tròn vàng & chữ Điện máy XANH góc trên phải -->
                 <circle cx="305" cy="68" r="32" fill="#ffe600"/>
                 <circle cx="307" cy="52" r="5.5" fill="#111"/>
                 <rect x="296" y="59" width="8" height="8" fill="#111"/>
@@ -820,48 +801,33 @@
                 <rect x="306" y="78" width="8" height="8" fill="#111"/>
                 <text x="346" y="61" font-family="Arial, sans-serif" font-style="italic" font-weight="800" font-size="22" fill="#ffffff">Điện máy</text>
                 <text x="344" y="92" font-family="Arial, sans-serif" font-style="italic" font-weight="900" font-size="35" fill="#ffe600">XANH</text>
-
-                <!-- 2 tia nhấn vàng góc trên trái -->
                 <rect x="64" y="88" width="44" height="12" rx="6" transform="rotate(35 64 88)" fill="#ffe600"/>
                 <rect x="108" y="60" width="38" height="11" rx="5.5" transform="rotate(62 108 60)" fill="#ffe600"/>
-
-                <!-- Bảng hồ sơ cá nhân nghiêng nhẹ -->
                 <g transform="rotate(-7 195 235)">
                     <rect x="68" y="102" width="246" height="275" rx="30" fill="#0044aa"/>
                     <rect x="76" y="106" width="234" height="264" rx="26" fill="#f8fbff"/>
-                    <!-- Kẹp đầu bảng -->
                     <rect x="148" y="86" width="90" height="32" rx="14" fill="#1a75ff"/>
                     <circle cx="193" cy="92" r="11" fill="#0052cc"/>
-                    <!-- Avatar tròn -->
                     <circle cx="144" cy="176" r="36" fill="#005ce6"/>
                     <circle cx="144" cy="165" r="13" fill="#ffffff"/>
                     <path d="M120 202 C120 185, 168 185, 168 202 Z" fill="#ffffff"/>
-                    <!-- 3 dòng mô tả bên phải avatar -->
                     <rect x="196" y="152" width="90" height="12" rx="6" fill="#99c2ff"/>
                     <rect x="196" y="172" width="82" height="12" rx="6" fill="#99c2ff"/>
                     <rect x="196" y="192" width="66" height="12" rx="6" fill="#99c2ff"/>
-                    <!-- Khung Doanh số cá nhân 98% -->
                     <rect x="94" y="226" width="198" height="104" rx="18" fill="#eef5ff" stroke="#cce0ff" stroke-width="3"/>
                     <text x="193" y="250" font-family="Arial, sans-serif" font-weight="800" font-size="14" fill="#0044aa" text-anchor="middle">DOANH SỐ CÁ NHÂN</text>
-                    <!-- Cúp vàng -->
                     <path d="M114 264 H150 V284 C150 296, 114 296, 114 284 Z" fill="#ffb800"/>
                     <rect x="127" y="294" width="10" height="12" fill="#e69900"/>
                     <rect x="118" y="305" width="28" height="8" rx="4" fill="#ffb800"/>
-                    <!-- Số 98% -->
                     <text x="222" y="312" font-family="Arial, sans-serif" font-weight="900" font-size="56" fill="#0047b3" text-anchor="middle">98%</text>
                 </g>
-
-                <!-- Biểu đồ cột tăng trưởng & mũi tên vàng -->
                 <rect x="318" y="284" width="44" height="86" rx="10" fill="url(#chartBarGrad)"/>
                 <rect x="372" y="254" width="44" height="116" rx="10" fill="url(#chartBarGrad)"/>
                 <rect x="426" y="218" width="44" height="152" rx="10" fill="url(#chartBarGrad)"/>
                 <path d="M312 248 Q376 226 424 166 L406 156 L456 144 L452 194 L436 182 Q384 246 312 248 Z" fill="#ffe600"/>
-
-                <!-- Dải vàng nổi bật dưới cùng: ĐỔ SỐ CÁ NHÂN -->
                 <g transform="rotate(-4 256 420)">
                     <rect x="18" y="352" width="476" height="126" rx="63" fill="#003380" opacity="0.35"/>
                     <rect x="16" y="346" width="476" height="126" rx="63" fill="url(#dmxYellowPill)"/>
-                    <!-- Huy hiệu tròn trái -->
                     <circle cx="84" cy="409" r="46" fill="#ffe600" stroke="#e6b800" stroke-width="4"/>
                     <circle cx="87" cy="386" r="8" fill="#111"/>
                     <rect x="70" y="396" width="11" height="11" fill="#111"/>
@@ -870,7 +836,6 @@
                     <rect x="74" y="411" width="11" height="11" fill="#111"/>
                     <rect x="63" y="423" width="11" height="11" fill="#111"/>
                     <rect x="85" y="424" width="11" height="11" fill="#111"/>
-                    <!-- Chữ ĐỔ SỐ CÁ NHÂN -->
                     <text x="294" y="404" font-family="Arial, sans-serif" font-style="italic" font-weight="900" font-size="48" fill="#0044aa" text-anchor="middle">ĐỔ SỐ</text>
                     <text x="294" y="454" font-family="Arial, sans-serif" font-style="italic" font-weight="900" font-size="48" fill="#0044aa" text-anchor="middle">CÁ NHÂN</text>
                 </g>
@@ -901,8 +866,6 @@
             try {
                 const svgIcon = buildDmxPersonalIconSvg();
                 const svgDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
-
-                // Tạo ảnh PNG chuẩn 192x192 & 512x512 để Chrome Android bắt buộc hiển thị icon khi cài ra màn hình chính
                 const [png192, png512] = await Promise.all([
                     renderSvgToPngDataUrl(svgDataUrl, 192),
                     renderSvgToPngDataUrl(svgDataUrl, 512)
@@ -913,7 +876,6 @@
                 if (appleIcon) appleIcon.href = png512;
                 if (favIcon) favIcon.href = png192;
 
-                // Kiểm tra xem nếu người dùng có upload file ảnh gốc "anhok.png" lên cùng thư mục GitHub thì ưu tiên dùng luôn
                 const iconsArray = [
                     { src: png192, sizes: "192x192", type: "image/png", purpose: "any maskable" },
                     { src: png512, sizes: "512x512", type: "image/png", purpose: "any maskable" }
@@ -976,60 +938,60 @@
 
         // Dữ liệu gốc mặc định
         const INITIAL_STATE = {
-            daysPassed: 26,
-            daysInMonth: 30,
-            monthPrefix: 'T11',
+            daysPassed: 2,
+            daysInMonth: 31,
+            monthPrefix: 'T12',
             lastSyncLabel: '',
             totalTarget: 1617.00,
-            prevTotalRevenue: 771.72,
-            currTotalRevenue: 792.79,
+            prevTotalRevenue: 0,
+            currTotalRevenue: 0,
             myInstallmentRate: 38.50,
-            myInstallmentAmount: 305.22,
+            myInstallmentAmount: 0,
             shiftCheckedNames: [],
             items: [
-                { stt: 1, name: "T11 - Máy sấy / Máy rửa chén", short: "MS / MRC", unit: "Tr.đ", target: 15.00, prev: 6.47, curr: 6.47, note: "Giữ nhịp đều", aliases: ["máy sấy", "máy rửa chén", "máy sấy / máy rửa chén", "ms", "mrc"] },
-                { stt: 2, name: "T11 - CE LG", short: "LG", unit: "Tr.đ", target: 113.00, prev: 48.49, curr: 48.49, note: "Đẩy thêm đơn tivi/máy giặt LG", aliases: ["ce lg", "lg"] },
-                { stt: 3, name: "T11 - Trả chậm FECREDIT, SAMSUNG F+ , SHINHAN, MCREDIT", short: "Fe / SS F+ / Shinhan", unit: "Tr.đ", target: 200.51, prev: 152.27, curr: 152.27, note: "99% - nhường hồ sơ cho HC", aliases: ["fecredit", "fe", "samsung f+", "shinhan", "mcredit", "trả chậm fe", "trả chậm fecredit, samsung f+ , shinhan, mcredit", "trả chậm fe, ss f+, shinhan, mcredit"] },
-                { stt: 4, name: "T11 - Quạt gió", short: "Quạt", unit: "Tr.đ", target: 6.19, prev: 4.98, curr: 5.79, note: "Đã vượt nhịp (+0.81 tr)", aliases: ["quạt gió", "quạt"] },
-                { stt: 5, name: "T11 - Trả chậm Homecredit", short: "HC", unit: "Tr.đ", target: 358.26, prev: 51.85, curr: 51.85, note: "Trọng tâm trả chậm HC", aliases: ["homecredit", "hc", "trả chậm hc", "trả chậm homecredit"] },
-                { stt: 6, name: "T11 - Tai nghe", short: "Tai nghe", unit: "Tr.đ", target: 4.91, prev: 0.55, curr: 0.55, note: "Bán kèm ĐT/Laptop", aliases: ["tai nghe"] },
-                { stt: 7, name: "T11 - Sạc dự phòng", short: "SDP", unit: "Tr.đ", target: 5.24, prev: 2.40, curr: 2.40, note: "Bán kèm ĐT", aliases: ["sạc dự phòng", "sdp"] },
-                { stt: 8, name: "T11 - Tủ Lạnh / Đông / Mát", short: "Tủ lạnh", unit: "Tr.đ", target: 93.87, prev: 4.93, curr: 11.59, note: "Tăng +6.66 tr ngày 23", aliases: ["tủ lạnh", "tủ đông", "tủ mát", "tủ lạnh / đông / mát", "tủ lạnh, tủ đông, tủ mát"] },
-                { stt: 9, name: "T11 - Laptop", short: "Laptop", unit: "Tr.đ", target: 56.90, prev: 45.72, curr: 45.72, note: "Đã 105% - duy trì nhẹ", aliases: ["laptop"] },
-                { stt: 10, name: "T11 - Cáp sạc", short: "Cáp sạc", unit: "Tr.đ", target: 3.11, prev: 1.78, curr: 1.78, note: "Bán kèm ĐT/PK", aliases: ["cáp sạc"] },
-                { stt: 11, name: "T11 - ĐIỆN THOẠI & TABLET ANDROID", short: "Android", unit: "Tr.đ", target: 254.30, prev: 121.14, curr: 121.14, note: "Combo Android: nhận thêm từ Vivo & Realme", aliases: ["điện thoại & tablet android", "android"] },
-                { stt: 12, name: "T11 - Nồi cơm & Nồi chiên", short: "Nồi cơm, chiên", unit: "Tr.đ", target: 32.53, prev: 12.18, curr: 11.46, note: "Ghép đơn gia dụng", aliases: ["nồi cơm", "nồi chiên", "nồi cơm & nồi chiên", "nồi cơm, nồi chiên"] },
-                { stt: 13, name: "T11 - Máy giặt", short: "MG", unit: "Tr.đ", target: 110.59, prev: 34.82, curr: 34.82, note: "Đẩy thêm đơn máy giặt", aliases: ["máy giặt", "mg"] },
-                { stt: 14, name: "T11 - Máy lọc KK - Hút bụi - Hút ẩm", short: "Hút bụi / Lọc KK", unit: "Tr.đ", target: 24.57, prev: 11.83, curr: 11.83, note: "Đẩy thêm hút bụi/lọc khí", aliases: ["máy lọc kk", "hút bụi", "hút ẩm", "máy lọc kk - hút bụi - hút ẩm", "máy lọc không khí"] },
-                { stt: 15, name: "T11 - Phụ kiện khác IT & Nhóm khác", short: "PK khác IT", unit: "Tr.đ", target: 34.36, prev: 22.34, curr: 23.87, note: "Sắp về đích (+1.53 tr)", aliases: ["phụ kiện khác it", "pk khác", "phụ kiện khác it & nhóm khác"] },
-                { stt: 16, name: "T11 - Trả Chậm Điện máy & Gia dụng", short: "Trả chậm ĐM & GD", unit: "Tr.đ", target: 374.23, prev: 70.12, curr: 76.27, note: "Tăng +6.15 tr ngày 23", aliases: ["trả chậm điện máy", "trả chậm đm", "trả chậm điện máy & gia dụng"] },
-                { stt: 17, name: "T11 - Đồng hồ & Smartwatch", short: "ĐHTT/wear", unit: "Tr.đ", target: 10.09, prev: 3.13, curr: 3.13, note: "Bán kèm ĐT", aliases: ["đồng hồ", "smartwatch", "đhtt", "wear", "đồng hồ & smartwatch"] },
-                { stt: 18, name: "T11 - Máy lọc nước", short: "Máy lọc nước", unit: "Tr.đ", target: 48.27, prev: 14.84, curr: 14.84, note: "Ghép đơn gia đình", aliases: ["máy lọc nước"] },
-                { stt: 19, name: "T11 - Điện thoại Vivo", short: "Vivo", unit: "Tr.đ", target: 37.31, prev: 9.15, curr: 9.15, note: "Combo Android: cộng thẳng vào Android", aliases: ["vivo", "điện thoại vivo"] },
-                { stt: 20, name: "T11 - Camera", short: "Camera", unit: "Tr.đ", target: 7.20, prev: 2.96, curr: 2.96, note: "Ghép đơn gia đình", aliases: ["camera"] },
-                { stt: 21, name: "T11 - Điện tử", short: "Điện tử (tổng)", unit: "Tr.đ", target: 144.97, prev: 0.32, curr: 0.32, note: "Combo Điện tử: nhận thêm từ SS & TCL", aliases: ["điện tử", "tivi"] },
-                { stt: 22, name: "T11 - Vay tiền mặt", short: "Vay tiền mặt", unit: "Tr.đ", target: 67.73, prev: 42.80, curr: 42.80, note: "82% - bám sát về đích", aliases: ["vay tiền mặt", "vay"] },
-                { stt: 23, name: "T11 - Điện tử Samsung", short: "Tivi Samsung", unit: "Tr.đ", target: 50.68, prev: 0.00, curr: 0.00, note: "Combo Điện tử: cộng thẳng vào Điện tử", aliases: ["điện tử samsung", "tivi samsung"] },
-                { stt: 24, name: "T11 - Bảo hiểm Thợ ĐMX", short: "BH ĐMX", unit: "Tr.đ", target: 161.57, prev: 17.04, curr: 17.04, note: "Trọng tâm bảo hiểm ĐMX", aliases: ["bảo hiểm thợ đmx", "bh đmx", "bh ce"] },
-                { stt: 25, name: "T11 - Ví trả sau", short: "Ví trả sau", unit: "Tr.đ", target: 37.29, prev: 26.38, curr: 26.38, note: "Bám sát mốc 100% (92%)", aliases: ["ví trả sau"] },
-                { stt: 26, name: "T11 - Bảo hiểm Thợ ICT", short: "BH ICT", unit: "Tr.đ", target: 109.16, prev: 36.35, curr: 36.35, note: "Ghép đơn ĐT/Laptop", aliases: ["bảo hiểm thợ ict", "bh ict"] },
-                { stt: 27, name: "T11 - Loa Phụ Kiện", short: "Loa", unit: "Tr.đ", target: 4.13, prev: 0.37, curr: 0.37, note: "Bán kèm giải trí", aliases: ["loa phụ kiện", "loa"] },
-                { stt: 28, name: "T11 - Bảo hiểm Tổng", short: "BH Tổng", unit: "Tr.đ", target: 32.76, prev: 16.63, curr: 16.63, note: "Giữ nhịp đều", aliases: ["bảo hiểm tổng", "bh tổng"] },
-                { stt: 29, name: "T11 - Tivi TCL", short: "Tivi TCL", unit: "Tr.đ", target: 16.01, prev: 0.00, curr: 0.00, note: "Combo Điện tử: cộng thẳng vào Điện tử", aliases: ["tivi tcl", "tcl", "điện tử tcl"] },
-                { stt: 30, name: "T11 - Điện thoại Realme", short: "realme", unit: "Tr.đ", target: 31.63, prev: 0.00, curr: 0.00, note: "Combo Android: cộng thẳng vào Android", aliases: ["realme", "điện thoại realme"] },
-                { stt: 31, name: "T11 - Phụ kiện công nghệ", short: "PK công nghệ", unit: "Tr.đ", target: 1.54, prev: 0.00, curr: 0.00, note: "Phá băng 0%", aliases: ["phụ kiện công nghệ", "pk công nghệ"] },
-                { stt: 32, name: "T11 - Đèn năng lượng mặt trời", short: "Đèn NLMT", unit: "SL", target: 4, prev: 4, curr: 4, note: "Đã đạt 4/4 cái", aliases: ["đèn năng lượng", "đèn năng lượng mặt trời", "đèn"] },
-                { stt: 33, name: "T11 - Sim ĐMX", short: "Sim ĐMX", unit: "SL", target: 16.80, prev: 8, curr: 8, note: "Combo Sim: 1 Sim ĐMX ăn cả Sim ĐMX + Sim", aliases: ["sim đmx"] },
-                { stt: 34, name: "T11 - Sim", short: "Sim", unit: "SL", target: 21, prev: 10, curr: 10, note: "Combo Sim: ghép chung Sim ĐMX", aliases: ["sim"] },
-                { stt: 35, name: "T11 - Máy nước nóng", short: "MNN", unit: "SL", target: 8, prev: 2, curr: 2, note: "Đẩy thêm đơn MNN", aliases: ["máy nước nóng", "mnn"] },
-                { stt: 36, name: "T11 - Máy Lạnh", short: "Máy Lạnh", unit: "SL", target: 8.67, prev: 5, curr: 6, note: "Tăng +1 máy ngày 23", aliases: ["máy lạnh"] },
-                { stt: 37, name: "T11 - Nạp rút", short: "Nạp rút", unit: "SL", target: 21, prev: 20, curr: 21, note: "Đã hoàn thành 21/21 GD!", aliases: ["nạp rút"] },
-                { stt: 38, name: "T11 - VAS", short: "Vas", unit: "SL", target: 101, prev: 40, curr: 40, note: "Chốt đều thu hộ/thanh toán", aliases: ["vas"] },
-                { stt: 39, name: "T11 - MỞ THẺ TÍN DỤNG VPBANK MWG VÀ TPBANK EVO", short: "Mở thẻ TD", unit: "SL", target: 1, prev: 1, curr: 1, note: "Đã đạt 1/1 thẻ", aliases: ["mở thẻ", "thẻ tín dụng", "mở thẻ tín dụng vpbank mwg và tpbank evo", "mở thẻ tín dụng vpbank & tpbank evo", "vpbank", "tpbank"] }
+                { stt: 1, name: "T12 - Máy sấy / Máy rửa chén", short: "MS / MRC", unit: "Tr.đ", target: 15.00, prev: 0, curr: 0, note: "Giữ nhịp đều", aliases: ["máy sấy", "máy rửa chén", "máy sấy / máy rửa chén", "ms", "mrc"] },
+                { stt: 2, name: "T12 - CE LG", short: "LG", unit: "Tr.đ", target: 113.00, prev: 0, curr: 0, note: "Đẩy thêm đơn tivi/máy giặt LG", aliases: ["ce lg", "lg"] },
+                { stt: 3, name: "T12 - Trả chậm FECREDIT, SAMSUNG F+ , SHINHAN, MCREDIT", short: "Fe / SS F+ / Shinhan", unit: "Tr.đ", target: 200.51, prev: 0, curr: 0, note: "99% - nhường hồ sơ cho HC", aliases: ["fecredit", "fe", "samsung f+", "shinhan", "mcredit", "trả chậm fe", "trả chậm fecredit, samsung f+ , shinhan, mcredit", "trả chậm fe, ss f+, shinhan, mcredit"] },
+                { stt: 4, name: "T12 - Quạt gió", short: "Quạt", unit: "Tr.đ", target: 6.19, prev: 0, curr: 0, note: "Đã vượt nhịp", aliases: ["quạt gió", "quạt"] },
+                { stt: 5, name: "T12 - Trả chậm Homecredit", short: "HC", unit: "Tr.đ", target: 358.26, prev: 0, curr: 0, note: "Trọng tâm trả chậm HC", aliases: ["homecredit", "hc", "trả chậm hc", "trả chậm homecredit"] },
+                { stt: 6, name: "T12 - Tai nghe", short: "Tai nghe", unit: "Tr.đ", target: 4.91, prev: 0, curr: 0, note: "Bán kèm ĐT/Laptop", aliases: ["tai nghe"] },
+                { stt: 7, name: "T12 - Sạc dự phòng", short: "SDP", unit: "Tr.đ", target: 5.24, prev: 0, curr: 0, note: "Bán kèm ĐT", aliases: ["sạc dự phòng", "sdp"] },
+                { stt: 8, name: "T12 - Tủ Lạnh / Đông / Mát", short: "Tủ lạnh", unit: "Tr.đ", target: 93.87, prev: 0, curr: 0, note: "Đẩy mạnh tủ lạnh/đông/mát", aliases: ["tủ lạnh", "tủ đông", "tủ mát", "tủ lạnh / đông / mát", "tủ lạnh, tủ đông, tủ mát"] },
+                { stt: 9, name: "T12 - Laptop", short: "Laptop", unit: "Tr.đ", target: 56.90, prev: 0, curr: 0, note: "Duy trì nhịp độ", aliases: ["laptop"] },
+                { stt: 10, name: "T12 - Cáp sạc", short: "Cáp sạc", unit: "Tr.đ", target: 3.11, prev: 0, curr: 0, note: "Bán kèm ĐT/PK", aliases: ["cáp sạc"] },
+                { stt: 11, name: "T12 - ĐIỆN THOẠI & TABLET ANDROID", short: "Android", unit: "Tr.đ", target: 254.30, prev: 0, curr: 0, note: "Combo Android: nhận thêm từ Vivo & Realme", aliases: ["điện thoại & tablet android", "android"] },
+                { stt: 12, name: "T12 - Nồi cơm & Nồi chiên", short: "Nồi cơm, chiên", unit: "Tr.đ", target: 32.53, prev: 0, curr: 0, note: "Ghép đơn gia dụng", aliases: ["nồi cơm", "nồi chiên", "nồi cơm & nồi chiên", "nồi cơm, nồi chiên"] },
+                { stt: 13, name: "T12 - Máy giặt", short: "MG", unit: "Tr.đ", target: 110.59, prev: 0, curr: 0, note: "Đẩy thêm đơn máy giặt", aliases: ["máy giặt", "mg"] },
+                { stt: 14, name: "T12 - Máy lọc KK - Hút bụi - Hút ẩm", short: "Hút bụi / Lọc KK", unit: "Tr.đ", target: 24.57, prev: 0, curr: 0, note: "Đẩy thêm hút bụi/lọc khí", aliases: ["máy lọc kk", "hút bụi", "hút ẩm", "máy lọc kk - hút bụi - hút ẩm", "máy lọc không khí"] },
+                { stt: 15, name: "T12 - Phụ kiện khác IT & Nhóm khác", short: "PK khác IT", unit: "Tr.đ", target: 34.36, prev: 0, curr: 0, note: "Bán kèm PK", aliases: ["phụ kiện khác it", "pk khác", "phụ kiện khác it & nhóm khác"] },
+                { stt: 16, name: "T12 - Trả Chậm Điện máy & Gia dụng", short: "Trả chậm ĐM & GD", unit: "Tr.đ", target: 374.23, prev: 0, curr: 0, note: "Tập trung hồ sơ trả chậm ĐM/GD", aliases: ["trả chậm điện máy", "trả chậm đm", "trả chậm điện máy & gia dụng"] },
+                { stt: 17, name: "T12 - Đồng hồ & Smartwatch", short: "ĐHTT/wear", unit: "Tr.đ", target: 10.09, prev: 0, curr: 0, note: "Bán kèm ĐT", aliases: ["đồng hồ", "smartwatch", "đhtt", "wear", "đồng hồ & smartwatch"] },
+                { stt: 18, name: "T12 - Máy lọc nước", short: "Máy lọc nước", unit: "Tr.đ", target: 48.27, prev: 0, curr: 0, note: "Ghép đơn gia đình", aliases: ["máy lọc nước"] },
+                { stt: 19, name: "T12 - Điện thoại Vivo", short: "Vivo", unit: "Tr.đ", target: 37.31, prev: 0, curr: 0, note: "Combo Android: cộng thẳng vào Android", aliases: ["vivo", "điện thoại vivo"] },
+                { stt: 20, name: "T12 - Camera", short: "Camera", unit: "Tr.đ", target: 7.20, prev: 0, curr: 0, note: "Ghép đơn gia đình", aliases: ["camera"] },
+                { stt: 21, name: "T12 - Điện tử", short: "Điện tử (tổng)", unit: "Tr.đ", target: 144.97, prev: 0, curr: 0, note: "Combo Điện tử: nhận thêm từ SS & TCL", aliases: ["điện tử", "tivi"] },
+                { stt: 22, name: "T12 - Vay tiền mặt", short: "Vay tiền mặt", unit: "Tr.đ", target: 67.73, prev: 0, curr: 0, note: "Bám sát về đích", aliases: ["vay tiền mặt", "vay"] },
+                { stt: 23, name: "T12 - Điện tử Samsung", short: "Tivi Samsung", unit: "Tr.đ", target: 50.68, prev: 0, curr: 0, note: "Combo Điện tử: cộng thẳng vào Điện tử", aliases: ["điện tử samsung", "tivi samsung"] },
+                { stt: 24, name: "T12 - Bảo hiểm Thợ ĐMX", short: "BH ĐMX", unit: "Tr.đ", target: 161.57, prev: 0, curr: 0, note: "Trọng tâm bảo hiểm ĐMX", aliases: ["bảo hiểm thợ đmx", "bh đmx", "bh ce"] },
+                { stt: 25, name: "T12 - Ví trả sau", short: "Ví trả sau", unit: "Tr.đ", target: 37.29, prev: 0, curr: 0, note: "Bám sát mốc 100%", aliases: ["ví trả sau"] },
+                { stt: 26, name: "T12 - Bảo hiểm Thợ ICT", short: "BH ICT", unit: "Tr.đ", target: 109.16, prev: 0, curr: 0, note: "Ghép đơn ĐT/Laptop", aliases: ["bảo hiểm thợ ict", "bh ict"] },
+                { stt: 27, name: "T12 - Loa Phụ Kiện", short: "Loa", unit: "Tr.đ", target: 4.13, prev: 0, curr: 0, note: "Bán kèm giải trí", aliases: ["loa phụ kiện", "loa"] },
+                { stt: 28, name: "T12 - Bảo hiểm Tổng", short: "BH Tổng", unit: "Tr.đ", target: 32.76, prev: 0, curr: 0, note: "Giữ nhịp đều", aliases: ["bảo hiểm tổng", "bh tổng"] },
+                { stt: 29, name: "T12 - Tivi TCL", short: "Tivi TCL", unit: "Tr.đ", target: 16.01, prev: 0, curr: 0, note: "Combo Điện tử: cộng thẳng vào Điện tử", aliases: ["tivi tcl", "tcl", "điện tử tcl"] },
+                { stt: 30, name: "T12 - Điện thoại Realme", short: "realme", unit: "Tr.đ", target: 31.63, prev: 0, curr: 0, note: "Combo Android: cộng thẳng vào Android", aliases: ["realme", "điện thoại realme"] },
+                { stt: 31, name: "T12 - Phụ kiện công nghệ", short: "PK công nghệ", unit: "Tr.đ", target: 1.54, prev: 0, curr: 0, note: "Phá băng 0%", aliases: ["phụ kiện công nghệ", "pk công nghệ"] },
+                { stt: 32, name: "T12 - Đèn năng lượng mặt trời", short: "Đèn NLMT", unit: "SL", target: 4, prev: 0, curr: 0, note: "Chốt đơn đèn NLMT", aliases: ["đèn năng lượng", "đèn năng lượng mặt trời", "đèn"] },
+                { stt: 33, name: "T12 - Sim ĐMX", short: "Sim ĐMX", unit: "SL", target: 16.80, prev: 0, curr: 0, note: "Combo Sim: 1 Sim ĐMX ăn cả Sim ĐMX + Sim", aliases: ["sim đmx"] },
+                { stt: 34, name: "T12 - Sim", short: "Sim", unit: "SL", target: 21, prev: 0, curr: 0, note: "Combo Sim: ghép chung Sim ĐMX", aliases: ["sim"] },
+                { stt: 35, name: "T12 - Máy nước nóng", short: "MNN", unit: "SL", target: 8, prev: 0, curr: 0, note: "Đẩy thêm đơn MNN", aliases: ["máy nước nóng", "mnn"] },
+                { stt: 36, name: "T12 - Máy Lạnh", short: "Máy Lạnh", unit: "SL", target: 8.67, prev: 0, curr: 0, note: "Đẩy đơn máy lạnh", aliases: ["máy lạnh"] },
+                { stt: 37, name: "T12 - Nạp rút", short: "Nạp rút", unit: "SL", target: 21, prev: 0, curr: 0, note: "Chốt đều giao dịch nạp rút", aliases: ["nạp rút"] },
+                { stt: 38, name: "T12 - VAS", short: "Vas", unit: "SL", target: 101, prev: 0, curr: 0, note: "Chốt đều thu hộ/thanh toán", aliases: ["vas"] },
+                { stt: 39, name: "T12 - MỞ THẺ TÍN DỤNG VPBANK MWG VÀ TPBANK EVO", short: "Mở thẻ TD", unit: "SL", target: 1, prev: 0, curr: 0, note: "Chốt mở thẻ tín dụng", aliases: ["mở thẻ", "thẻ tín dụng", "mở thẻ tín dụng vpbank mwg và tpbank evo", "mở thẻ tín dụng vpbank & tpbank evo", "vpbank", "tpbank"] }
             ]
         };
 
-        const STORAGE_KEY = 'thi_dua_t11_thuan_168806_v9';
+        const STORAGE_KEY = 'thi_dua_t11_thuan_168806_v10';
         const HISTORY_KEY = 'thi_dua_t11_thuan_168806_history_45d_v2';
         const PREFS_KEY = 'thi_dua_t11_thuan_168806_prefs_v2';
         const MAX_HISTORY_DAYS = 45;
@@ -1067,16 +1029,16 @@
 
         function buildDefaultSampleTeam(items, myRevenue, myTarget) {
             const peers = [
-                { id: '101804', name: 'Phạm Hiền Diệu', revFactor: 1.24, catSeed: 1.22, instRate: 44.20, comp100: 8 },
-                { id: '193603', name: 'Trịnh Thị Oanh Oanh', revFactor: 1.13, catSeed: 1.12, instRate: 41.80, comp100: 6 },
-                { id: '142210', name: 'Nguyễn Minh Quân', revFactor: 1.04, catSeed: 1.03, instRate: 39.40, comp100: 5 },
-                { id: '175422', name: 'Lê Hoàng Nam', revFactor: 0.94, catSeed: 0.92, instRate: 36.10, comp100: 3 },
-                { id: '188319', name: 'Trần Thị Mỹ Linh', revFactor: 0.87, catSeed: 0.84, instRate: 34.75, comp100: 2 },
-                { id: '201945', name: 'Võ Thành Đạt', revFactor: 0.78, catSeed: 0.75, instRate: 31.20, comp100: 2 },
-                { id: '214508', name: 'Huỳnh Ngọc Hân', revFactor: 0.69, catSeed: 0.66, instRate: 28.90, comp100: 1 }
+                { id: '101804', name: 'Phạm Hiền Diệu', revFactor: 1.24, catSeed: 1.22, instRate: 44.20, comp100: 3 },
+                { id: '193603', name: 'Trịnh Thị Oanh Oanh', revFactor: 1.13, catSeed: 1.12, instRate: 41.80, comp100: 2 },
+                { id: '142210', name: 'Nguyễn Minh Quân', revFactor: 1.04, catSeed: 1.03, instRate: 39.40, comp100: 2 },
+                { id: '175422', name: 'Lê Hoàng Nam', revFactor: 0.94, catSeed: 0.92, instRate: 36.10, comp100: 1 },
+                { id: '188319', name: 'Trần Thị Mỹ Linh', revFactor: 0.87, catSeed: 0.84, instRate: 34.75, comp100: 1 },
+                { id: '201945', name: 'Võ Thành Đạt', revFactor: 0.78, catSeed: 0.75, instRate: 31.20, comp100: 0 },
+                { id: '214508', name: 'Huỳnh Ngọc Hân', revFactor: 0.69, catSeed: 0.66, instRate: 28.90, comp100: 0 }
             ];
 
-            const baseRev = myRevenue > 0 ? myRevenue : 792.79;
+            const baseRev = myRevenue > 0 ? myRevenue : 45.00;
             const baseTg = myTarget > 0 ? myTarget : 1617.00;
             const members = peers.map((p, pIdx) => {
                 const cats = {};
@@ -1084,7 +1046,7 @@
                 (items || INITIAL_STATE.items).forEach((it, idx) => {
                     const wave = (((idx * 7 + pIdx * 5) % 11) - 5) * 0.11;
                     const mult = Math.max(0.15, p.catSeed + wave);
-                    const baseVal = it.curr > 0 ? it.curr : (it.target > 0 ? it.target * 0.18 : 0);
+                    const baseVal = it.curr > 0 ? it.curr : 0;
                     const val = baseVal * mult;
                     const cleanVal = it.unit === 'SL'
                         ? Math.max(0, Math.round(val))
@@ -1696,8 +1658,13 @@
                     const total = Array.isArray(parsedJson.categories) ? parsedJson.categories.length : '?';
                     const instTxt = parsedJson.ty_le_tra_cham !== undefined && parsedJson.ty_le_tra_cham !== null ? `${parsedJson.ty_le_tra_cham}%` : '--';
                     const compTxt = parsedJson.nganh_dat_100 !== undefined && parsedJson.nganh_dat_100 !== null ? `${parsedJson.nganh_dat_100}` : '--';
-                    diagEl.innerHTML = `<strong>Nguồn:</strong> ${src} • <strong>Khớp:</strong> ${matched}/${total} • <strong>Trả chậm:</strong> ${instTxt} • <strong>Đạt ≥100%:</strong> ${compTxt} • <strong>Lịch sử Cloud:</strong> ${cloudHistCount} mốc`;
+                    const verTxt = parsedJson.script_version || 'cũ (chưa chọn Phiên bản mới)';
+                    diagEl.innerHTML = `<strong>Script:</strong> ${verTxt} • <strong>Nguồn:</strong> ${src} • <strong>Khớp:</strong> ${matched}/${total} • <strong>Trả chậm:</strong> ${instTxt} • <strong>Đạt ≥100%:</strong> ${compTxt} • <strong>Lịch sử Cloud:</strong> ${cloudHistCount} mốc`;
                     diagEl.classList.remove('hidden');
+                }
+
+                if (!parsedJson.script_version && !silent) {
+                    showToast("⚠️ Apps Script vẫn đang chạy bản cũ! Hãy vào Apps Script → Quản lý triển khai → Chỉnh sửa → Phiên bản mới.");
                 }
 
                 closeSettingsModal();
@@ -1758,7 +1725,7 @@
         function loadState() {
             const today = getTodayProgressDefaults();
             try {
-                const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('thi_dua_t11_thuan_168806_v8');
+                const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('thi_dua_t11_thuan_168806_v9');
                 if (saved) {
                     const parsed = JSON.parse(saved);
                     if (parsed && Array.isArray(parsed.items) && parsed.items.length > 0) {
@@ -1786,6 +1753,7 @@
             const fresh = JSON.parse(JSON.stringify(INITIAL_STATE));
             fresh.daysPassed = today.day;
             fresh.daysInMonth = today.daysInMonth;
+            fresh.monthPrefix = today.monthPrefix;
             fresh.teamRanking = buildDefaultSampleTeam(fresh.items, fresh.currTotalRevenue, fresh.totalTarget);
             return fresh;
         }
@@ -1827,7 +1795,7 @@
             showToast("Đã đặt lại toàn bộ dấu tick ca!");
         }
 
-        // --- LỊCH SỬ LƯU TRỮ 45 NGÀY (LOCAL + CLOUD SHEETS) ---
+        // --- LỊCH SỬ LƯU TRỮ 45 NGÀY ---
         function isCorruptedHistoryEntry(entry) {
             if (!entry || !entry.data || typeof entry.data !== 'object') return true;
             const keys = Object.keys(entry.data);
@@ -1845,38 +1813,23 @@
 
         function buildDefaultHistory() {
             const now = Date.now();
-            const day22Data = {};
-            const day23Data = {};
+            const day1Data = {};
             INITIAL_STATE.items.forEach(it => {
-                day22Data[it.name] = it.prev;
-                day23Data[it.name] = it.curr;
+                day1Data[it.name] = 0;
             });
             return [
                 {
-                    id: 'snap_day_23',
+                    id: 'snap_t12_init',
                     timestamp: now - 1800 * 1000,
-                    dateLabel: 'Ngày 23/30 (Chốt gần nhất)',
-                    daysPassed: 23,
-                    daysInMonth: 30,
-                    monthPrefix: 'T11',
+                    dateLabel: 'Đầu tháng T12 (Mốc khởi tạo)',
+                    daysPassed: 1,
+                    daysInMonth: 31,
+                    monthPrefix: 'T12',
                     totalTarget: 1617.00,
-                    currTotalRevenue: 792.79,
-                    revDelta: 21.07,
-                    changedSummary: ['Tủ lạnh +6,66 tr', 'Trả chậm ĐM & GD +6,15 tr', 'PK khác IT +1,53 tr', 'Quạt +0,81 tr', 'Máy Lạnh +1 SL', 'Nạp rút +1 SL'],
-                    data: day23Data
-                },
-                {
-                    id: 'snap_day_22',
-                    timestamp: now - 25 * 3600 * 1000,
-                    dateLabel: 'Ngày 22/30 (22/11)',
-                    daysPassed: 22,
-                    daysInMonth: 30,
-                    monthPrefix: 'T11',
-                    totalTarget: 1617.00,
-                    currTotalRevenue: 771.72,
+                    currTotalRevenue: 0,
                     revDelta: 0,
-                    changedSummary: ['Mốc dữ liệu Ngày 22/30'],
-                    data: day22Data
+                    changedSummary: ['Bấm Đồng Bộ Drive để tải số T12'],
+                    data: day1Data
                 }
             ];
         }
@@ -1920,8 +1873,8 @@
             const snapData = {};
             const changes = [];
             const refBaseline = resolveCompareBaseline();
-            const daysInMonth = appState.daysInMonth || 30;
-            const mPref = appState.monthPrefix || 'T11';
+            const daysInMonth = appState.daysInMonth || 31;
+            const mPref = appState.monthPrefix || 'T12';
 
             appState.items.forEach(it => {
                 snapData[it.name] = it.curr;
@@ -1960,7 +1913,7 @@
 
             const filtered = isManual
                 ? historyLog
-                : historyLog.filter(h => !(h.id.indexOf('manual_') === -1 && h.daysPassed === appState.daysPassed && (h.monthPrefix || 'T11') === mPref));
+                : historyLog.filter(h => !(h.id.indexOf('manual_') === -1 && h.daysPassed === appState.daysPassed && (h.monthPrefix || 'T12') === mPref));
             historyLog = pruneOldHistory([entry, ...filtered]);
             saveHistory(historyLog);
 
@@ -2021,7 +1974,7 @@
 
             justUpdatedStts.clear();
             appState.daysPassed = entry.daysPassed || appState.daysPassed;
-            appState.daysInMonth = entry.daysInMonth || appState.daysInMonth || 30;
+            appState.daysInMonth = entry.daysInMonth || appState.daysInMonth || 31;
             if (entry.monthPrefix) appState.monthPrefix = entry.monthPrefix;
             appState.totalTarget = entry.totalTarget || appState.totalTarget;
             appState.prevTotalRevenue = appState.currTotalRevenue;
@@ -2067,7 +2020,7 @@
             });
             const payload = {
                 ngay_da_chay: entry.daysPassed,
-                tong_ngay_thang: entry.daysInMonth || 30,
+                tong_ngay_thang: entry.daysInMonth || 31,
                 tong_target: entry.totalTarget,
                 doanh_thu_lk: entry.currTotalRevenue,
                 data: namedData
@@ -2125,8 +2078,8 @@
             const activeEntry = historyLog.find(h => h.id === selectedHistoryId);
             if (!activeEntry) return;
 
-            const eDaysInMonth = activeEntry.daysInMonth || 30;
-            const daysLeft = Math.max(0, eDaysInMonth - (activeEntry.daysPassed || 26));
+            const eDaysInMonth = activeEntry.daysInMonth || 31;
+            const daysLeft = Math.max(0, eDaysInMonth - (activeEntry.daysPassed || 1));
             const projPct = activeEntry.totalTarget > 0
                 ? (((activeEntry.currTotalRevenue / Math.max(1, activeEntry.daysPassed)) * eDaysInMonth) / activeEntry.totalTarget) * 100
                 : 0;
@@ -2223,7 +2176,6 @@
             }
         });
 
-        // --- CORE CALCULATIONS & UI RENDERING ---
         function formatNum(val, unit) {
             const num = Number(val);
             if (isNaN(num)) return '0';
@@ -2238,7 +2190,7 @@
             let totalRevenue = appState.prevTotalRevenue;
             let label = 'Mốc trước';
             let matchedEntry = null;
-            const curMonth = appState.monthPrefix || 'T11';
+            const curMonth = appState.monthPrefix || 'T12';
 
             if (compareRefId !== 'auto') {
                 matchedEntry = historyLog.find(h => h.id === compareRefId) || null;
@@ -2250,7 +2202,7 @@
 
             if (!matchedEntry && Array.isArray(historyLog) && historyLog.length > 0) {
                 const prevDayEntries = historyLog
-                    .filter(h => (h.monthPrefix || 'T11') === curMonth && (h.daysPassed || 0) < appState.daysPassed)
+                    .filter(h => (h.monthPrefix || 'T12') === curMonth && (h.daysPassed || 0) < appState.daysPassed)
                     .sort((a, b) => (b.daysPassed - a.daysPassed) || (b.timestamp - a.timestamp));
 
                 if (prevDayEntries.length > 0) {
@@ -2259,7 +2211,7 @@
             }
 
             if (matchedEntry && matchedEntry.data) {
-                const eDim = matchedEntry.daysInMonth || appState.daysInMonth || 30;
+                const eDim = matchedEntry.daysInMonth || appState.daysInMonth || 31;
                 totalRevenue = typeof matchedEntry.currTotalRevenue === 'number'
                     ? matchedEntry.currTotalRevenue
                     : appState.prevTotalRevenue;
@@ -2277,8 +2229,8 @@
         }
 
         function calcItemMetrics(item, baselineObj) {
-            const daysInMonth = Math.max(28, Math.min(31, Number(appState.daysInMonth) || 30));
-            const daysPassed = Math.max(1, Math.min(daysInMonth, Number(appState.daysPassed) || 26));
+            const daysInMonth = Math.max(28, Math.min(31, Number(appState.daysInMonth) || 31));
+            const daysPassed = Math.max(1, Math.min(daysInMonth, Number(appState.daysPassed) || 2));
             const daysLeft = Math.max(0, daysInMonth - daysPassed);
             const baseVal = (baselineObj && baselineObj.itemMap && baselineObj.itemMap[item.name] !== undefined)
                 ? baselineObj.itemMap[item.name]
@@ -2441,11 +2393,10 @@
             }
             if (sub) {
                 sub.textContent = isSample
-                    ? 'Đang hiển thị dữ liệu đồng đội mẫu — cập nhật Apps Script & bấm Đồng Bộ Drive để lấy dữ liệu thực tế cuối sheet.'
+                    ? 'Đang hiển thị dữ liệu đồng đội mẫu — triển khai Phiên bản mới bên Apps Script & bấm Đồng Bộ Drive để lấy dữ liệu thực tế.'
                     : 'Dữ liệu xếp hạng thực tế từ Google Drive (Doanh thu QĐ, Trả chậm cuối sheet & Tổng kết ngành đạt ≥100%).';
             }
 
-            // 1. Render Revenue Leaderboard
             const revRank = calcRevenueRankInfo();
             const myRev = Number(appState.currTotalRevenue || 0);
             const summaryEl = document.getElementById('teamRevMySummary');
@@ -2504,7 +2455,6 @@
                 }).join('');
             }
 
-            // 2. Render Installment Rate Leaderboard
             const instRank = calcInstallmentRankInfo();
             const myInst = Number(appState.myInstallmentRate || 0);
             const instSumEl = document.getElementById('teamInstMySummary');
@@ -2559,7 +2509,6 @@
                 }).join('');
             }
 
-            // 3. Render Completed Categories >= 100%
             const compRank = calcCompleted100RankInfo();
             const actualLocalComp = countActualCompleted100(appState.items);
             const myComp = (typeof appState.myCompleted100Override === 'number' && appState.myCompleted100Override > 0)
@@ -2623,7 +2572,6 @@
                 }).join('');
             }
 
-            // 4. Render Category Position Overview
             let top1Count = 0, top23Count = 0, closeUpCount = 0;
             const catRanks = appState.items.map(item => {
                 const r = calcCategoryRankInfo(item);
@@ -3257,7 +3205,7 @@
         }
 
         function fillSampleUpdate() {
-            const dim = appState.daysInMonth || 30;
+            const dim = appState.daysInMonth || 31;
             const sampleCats = appState.items.map(item => {
                 let nextCurr = item.curr;
                 if (item.short === 'LG') nextCurr = Number((item.curr + 8.50).toFixed(2));
@@ -3355,20 +3303,24 @@
 
             const oldDaysPassed = appState.daysPassed;
             const oldMonthPrefix = appState.monthPrefix || 'T11';
+            const today = getTodayProgressDefaults();
 
             let incomingMonthPrefix = parsedJson.thang_prefix || '';
             if (!incomingMonthPrefix && Array.isArray(parsedJson.categories) && parsedJson.categories.length > 0) {
                 incomingMonthPrefix = extractMonthPrefix(parsedJson.categories[0].name);
             }
+            if (!incomingMonthPrefix) {
+                incomingMonthPrefix = today.monthPrefix;
+            }
+
             const parsedDays = Number(parsedJson.ngay_da_chay);
             const isNewMonth = (incomingMonthPrefix && incomingMonthPrefix !== oldMonthPrefix)
-                || (!isNaN(parsedDays) && parsedDays >= 1 && parsedDays < oldDaysPassed && oldDaysPassed >= 20);
+                || (!isNaN(parsedDays) && parsedDays >= 1 && parsedDays <= 10 && oldDaysPassed >= 20);
 
             if (incomingMonthPrefix) {
                 appState.monthPrefix = incomingMonthPrefix;
             }
 
-            const today = getTodayProgressDefaults();
             if (!isManualDayOverride) {
                 appState.daysPassed = today.day;
                 appState.daysInMonth = today.daysInMonth;
@@ -3445,7 +3397,7 @@
 
             const snapshotBeforeMap = {};
             appState.items.forEach(it => {
-                snapshotBeforeMap[it.name] = it.curr;
+                snapshotBeforeMap[it.name] = isNewMonth ? 0 : it.curr;
             });
 
             const baselineBeforeUpdate = resolveCompareBaseline();
@@ -3477,13 +3429,13 @@
 
                         let cleanCurr;
                         let unmatchedFlag = false;
-                        const existingCurr = existingItem ? existingItem.curr : 0;
+                        const existingCurr = isNewMonth ? 0 : (existingItem ? existingItem.curr : 0);
                         const suspiciousDropToZero = !isNewMonth && existingCurr > 0 && (!isNaN(newCurr) && newCurr === 0) && sourceTag === "Đồng bộ từ Google Drive";
 
                         if (!isMatchedOnDrive || suspiciousDropToZero) {
-                            cleanCurr = isNewMonth ? 0 : existingCurr;
-                            unmatchedFlag = true;
-                            preservedUnmatchedCount++;
+                            cleanCurr = existingCurr;
+                            unmatchedFlag = !isNewMonth && existingCurr > 0;
+                            if (unmatchedFlag) preservedUnmatchedCount++;
                         } else {
                             cleanCurr = isNaN(newCurr) ? 0 : Number(newCurr.toFixed(2));
                             matchedDriveCount++;
@@ -3541,8 +3493,8 @@
                             showToast(`Khớp ${matchedDriveCount}/${newItems.length} ngành (${updatedCount} nhảy số). Đã bảo vệ giữ số cũ cho ${preservedUnmatchedCount} ngành!`);
                         } else {
                             showToast(updatedCount > 0
-                                ? `Đồng bộ chuẩn ${matchedDriveCount}/${newItems.length} ngành — ${updatedCount} mục nhảy số!`
-                                : `Đã đồng bộ chuẩn ${matchedDriveCount}/${newItems.length} ngành hàng!`);
+                                ? `Đồng bộ chuẩn ${matchedDriveCount}/${newItems.length} ngành (${appState.monthPrefix}) — ${updatedCount} mục nhảy số!`
+                                : `Đã đồng bộ chuẩn ${matchedDriveCount}/${newItems.length} ngành hàng (${appState.monthPrefix})!`);
                         }
                         return;
                     }
@@ -3561,11 +3513,11 @@
                                 matchedItem.unmatchedDrive = true;
                                 return;
                             }
-                            const prevScreenVal = matchedItem.curr;
-                            let baseVal = baselineBeforeUpdate.itemMap[matchedItem.name] !== undefined
+                            const prevScreenVal = isNewMonth ? 0 : matchedItem.curr;
+                            let baseVal = isNewMonth ? 0 : (baselineBeforeUpdate.itemMap[matchedItem.name] !== undefined
                                 ? baselineBeforeUpdate.itemMap[matchedItem.name]
-                                : getSnapshotItemValue(baselineBeforeUpdate.itemMap, matchedItem);
-                            if (Number((val - baseVal).toFixed(2)) === 0 && Number((val - prevScreenVal).toFixed(2)) !== 0) {
+                                : getSnapshotItemValue(baselineBeforeUpdate.itemMap, matchedItem));
+                            if (!isNewMonth && Number((val - baseVal).toFixed(2)) === 0 && Number((val - prevScreenVal).toFixed(2)) !== 0) {
                                 baseVal = prevScreenVal;
                             }
                             matchedItem.prev = baseVal;
@@ -3595,7 +3547,7 @@
             let updatedCount = 0;
 
             Object.entries(payloadMap).forEach(([key, rawVal]) => {
-                if (['ngay_da_chay', 'tong_ngay_thang', 'doanh_thu_lk', 'tong_target', 'categories', 'thang_prefix', 'ty_le_tra_cham', 'doanh_thu_tra_cham', 'nganh_dat_100', 'team_ranking', 'history_cloud'].includes(key)) return;
+                if (['ngay_da_chay', 'tong_ngay_thang', 'doanh_thu_lk', 'tong_target', 'categories', 'thang_prefix', 'ty_le_tra_cham', 'doanh_thu_tra_cham', 'nganh_dat_100', 'team_ranking', 'history_cloud', 'script_version'].includes(key)) return;
                 const val = Number(rawVal);
                 if (isNaN(val) || val < 0) return;
 
@@ -3606,9 +3558,9 @@
                         return;
                     }
                     matchedCount++;
-                    const baseVal = baselineBeforeUpdate.itemMap[matchedItem.name] !== undefined
+                    const baseVal = isNewMonth ? 0 : (baselineBeforeUpdate.itemMap[matchedItem.name] !== undefined
                         ? baselineBeforeUpdate.itemMap[matchedItem.name]
-                        : getSnapshotItemValue(baselineBeforeUpdate.itemMap, matchedItem);
+                        : getSnapshotItemValue(baselineBeforeUpdate.itemMap, matchedItem));
                     matchedItem.prev = baseVal;
                     matchedItem.curr = Number(val.toFixed(2));
                     matchedItem.unmatchedDrive = false;
@@ -3635,7 +3587,7 @@
 
         // Modal 2: Export Form Ca
         function openFormExportModal() {
-            const daysInMonth = appState.daysInMonth || 30;
+            const daysInMonth = appState.daysInMonth || 31;
             const daysLeft = Math.max(1, daysInMonth - appState.daysPassed);
             const remTotal = Math.max(0, appState.totalTarget - appState.currTotalRevenue);
             const dailyRevNeed = Math.round(remTotal / daysLeft);
@@ -3715,7 +3667,7 @@
                 const parsed = JSON.parse(raw);
                 if (parsed && parsed.state && Array.isArray(parsed.state.items) && parsed.state.items.length > 0) {
                     appState = parsed.state;
-                    if (!appState.daysInMonth) appState.daysInMonth = 30;
+                    if (!appState.daysInMonth) appState.daysInMonth = 31;
                     if (!Array.isArray(appState.shiftCheckedNames)) appState.shiftCheckedNames = [];
                     saveState();
                     if (Array.isArray(parsed.history)) {
@@ -3738,6 +3690,7 @@
             appState = JSON.parse(JSON.stringify(INITIAL_STATE));
             appState.daysPassed = today.day;
             appState.daysInMonth = today.daysInMonth;
+            appState.monthPrefix = today.monthPrefix;
             appState.myCompleted100Override = null;
             appState.teamRanking = buildDefaultSampleTeam(appState.items, appState.currTotalRevenue, appState.totalTarget);
             isManualDayOverride = false;
@@ -3757,3 +3710,9 @@
     </script>
 </body>
 </html>
+```
+
+### Tóm tắt thao tác để đồng bộ ra ngay số mới Tháng 12 (`T12`):
+1. Mở **[script.google.com](https://script.google.com)** → dán đoạn `Mã.gs` mới ở **Phần 1** → bấm **Lưu (`Ctrl+S`)** → vào **Triển khai → Quản lý các bản triển khai → Chỉnh sửa (cây bút) → Phiên bản mới (New version) → Triển khai**.
+2. Cập nhật file `index.html` trên GitHub bằng code ở **Phần 2**.
+3. Mở app và bấm **Đồng Bộ Drive** — ứng dụng sẽ tự nhận diện `T12` và cập nhật toàn bộ số mới ngay lập tức!
