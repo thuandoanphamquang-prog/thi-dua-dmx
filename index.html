@@ -148,7 +148,7 @@
                     Lịch Sử (<span id="historyCountBadge">2</span>)
                 </button>
                 <button type="button" onclick="openFormExportModal()" class="hidden sm:inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 active:scale-95 text-white font-medium text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-white/15 transition">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
                     Form Ca
                 </button>
 
@@ -1024,7 +1024,7 @@
         }
 
         function countActualCompleted100(itemsList) {
-            return (itemsList || []).filter(it => it.target > 0 && Number(it.curr || 0) >= Number(it.target)).length;
+            return (itemsList || []).filter(it => Number(it.target) > 0 && Number(it.curr || 0) >= Number(it.target)).length;
         }
 
         function buildDefaultSampleTeam(items, myRevenue, myTarget) {
@@ -1116,7 +1116,7 @@
             });
             const actualCalcMyComp100 = countActualCompleted100(appState.items);
             const myComp100 = (typeof appState.myCompleted100Override === 'number' && appState.myCompleted100Override > 0)
-                ? appState.myCompleted100Override
+                ? Math.max(appState.myCompleted100Override, actualCalcMyComp100)
                 : actualCalcMyComp100;
 
             const myRecord = {
@@ -1135,14 +1135,13 @@
                 .filter(m => String(m.id || '').indexOf(MY_EMP_ID) === -1 && normalizeText(m.name) !== normalizeText(MY_EMP_NAME))
                 .map(m => {
                     const safeId = String(m.id || '').trim();
-                    let peerComp100 = (typeof m.completed100 === 'number' && m.completed100 > 0) ? m.completed100 : null;
-                    if (peerComp100 === null) {
-                        let calcCnt = 0;
-                        appState.items.forEach(it => {
-                            if (it.target > 0 && getMemberCategoryValue(m, it) >= it.target) calcCnt++;
-                        });
-                        peerComp100 = calcCnt > 0 ? calcCnt : (typeof m.completed100 === 'number' ? m.completed100 : 0);
-                    }
+                    let calcCnt = 0;
+                    appState.items.forEach(it => {
+                        if (Number(it.target) > 0 && getMemberCategoryValue(m, it) >= Number(it.target)) calcCnt++;
+                    });
+                    const rawServerCnt = (typeof m.completed100 === 'number' && !isNaN(m.completed100)) ? Number(m.completed100) : 0;
+                    const peerComp100 = Math.max(rawServerCnt, calcCnt);
+
                     const peerRev = Number(m.revenue || 0);
                     const peerInstAmt = Number(m.installmentAmount || 0);
                     let peerInstRate = Number(m.installmentRate || 0);
@@ -2512,7 +2511,7 @@
             const compRank = calcCompleted100RankInfo();
             const actualLocalComp = countActualCompleted100(appState.items);
             const myComp = (typeof appState.myCompleted100Override === 'number' && appState.myCompleted100Override > 0)
-                ? appState.myCompleted100Override
+                ? Math.max(appState.myCompleted100Override, actualLocalComp)
                 : actualLocalComp;
             const totalCatCount = Math.max(1, appState.items.length);
 
@@ -2836,7 +2835,7 @@
 
             const actualComp100Local = countActualCompleted100(appState.items);
             const comp100Count = (typeof appState.myCompleted100Override === 'number' && appState.myCompleted100Override > 0)
-                ? appState.myCompleted100Override
+                ? Math.max(appState.myCompleted100Override, actualComp100Local)
                 : actualComp100Local;
             const comp100Rank = calcCompleted100RankInfo();
             const compCountInputEl = document.getElementById('kpiCompleted100Input');
@@ -3364,7 +3363,7 @@
                         target: Number(m.target || 0),
                         installmentRate: peerInstRate,
                         installmentAmount: peerInstAmt,
-                        completed100: (m.completed100 !== undefined && m.completed100 !== null) ? Number(m.completed100) : ((m.nganh_dat_100 !== undefined && m.nganh_dat_100 !== null) ? Number(m.nganh_dat_100) : null),
+                        completed100: (m.completed100 !== undefined && m.completed100 !== null) ? Number(m.completed100) : ((m.nganh_dat_100 !== undefined && m.nganh_dat_100 !== null) ? Number(m.nganh_dat_100) : 0),
                         categories: (m.categories && typeof m.categories === 'object') ? m.categories : {}
                     });
                 });
@@ -3409,7 +3408,6 @@
                     return cn && cn !== 'LŨY KẾ' && cn !== 'LUỸ KẾ' && cn !== 'TARGET' && cn !== 'MỤC TIÊU' && cn !== 'TỔNG' && cn !== 'TỔNG CỘNG';
                 });
 
-                // Cho phép cập nhật trọn bộ danh sách ngành hàng động theo sheet TARGET (dù tháng mới có ít ngành hơn)
                 if (validCats.length >= 5) {
                     const newItems = [];
                     let updatedCount = 0;
@@ -3479,11 +3477,11 @@
 
                     if (newItems.length > 0) {
                         appState.items = newItems;
-                        if (typeof appState.myCompleted100Override === 'number' && preservedUnmatchedCount > 0) {
-                            const localComp100 = countActualCompleted100(newItems);
-                            if (localComp100 > appState.myCompleted100Override) {
-                                appState.myCompleted100Override = localComp100;
-                            }
+                        const localComp100 = countActualCompleted100(newItems);
+                        if (typeof appState.myCompleted100Override === 'number' && appState.myCompleted100Override > 0) {
+                            appState.myCompleted100Override = Math.max(appState.myCompleted100Override, localComp100);
+                        } else {
+                            appState.myCompleted100Override = localComp100;
                         }
                         saveState();
                         recordHistorySnapshot(sourceTag, false, true);
@@ -3711,9 +3709,3 @@
     </script>
 </body>
 </html>
-```
-
-### Tóm tắt thao tác để đồng bộ ra ngay số mới Tháng 12 (`T12`):
-1. Mở **[script.google.com](https://script.google.com)** → dán đoạn `Mã.gs` mới ở **Phần 1** → bấm **Lưu (`Ctrl+S`)** → vào **Triển khai → Quản lý các bản triển khai → Chỉnh sửa (cây bút) → Phiên bản mới (New version) → Triển khai**.
-2. Cập nhật file `index.html` trên GitHub bằng code ở **Phần 2**.
-3. Mở app và bấm **Đồng Bộ Drive** — ứng dụng sẽ tự nhận diện `T12` và cập nhật toàn bộ số mới ngay lập tức!
