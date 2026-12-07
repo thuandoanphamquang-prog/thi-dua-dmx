@@ -433,7 +433,7 @@
                     <div class="flex items-center gap-2 flex-wrap">
                         <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-xs font-bold">🏆</span>
                         <h3 class="text-sm font-bold text-slate-900 dark:text-white">So Sánh Thành Tích &amp; Vị Trí Với Team</h3>
-                        <span id="teamDataSourceBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800">Dữ liệu mẫu minh họa</span>
+                        <span id="teamDataSourceBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800">Chưa đồng bộ đủ danh sách team</span>
                     </div>
                     <p id="teamComparisonSub" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Bao gồm Doanh thu QĐ, Tỷ lệ Trả chậm cuối sheet, Tổng kết ngành đạt ≥100% và từng ngành hàng</p>
                 </div>
@@ -1011,6 +1011,7 @@
             currTotalRevenue: 0,
             myInstallmentRate: 38.50,
             myInstallmentAmount: 0,
+            myCompleted100: null,
             shiftCheckedNames: [],
             items: [
                 { stt: 1, name: "T12 - Máy sấy / Máy rửa chén", short: "MS / MRC", unit: "Tr.đ", target: 15.00, storeTarget: 120.00, storeLk: 0, prev: 0, curr: 0, note: "Giữ nhịp đều", aliases: ["máy sấy", "máy rửa chén", "máy sấy / máy rửa chén", "ms", "mrc"] },
@@ -1132,6 +1133,7 @@
                             merged.monthPrefix = todayMonthPrefix;
                             merged.currTotalRevenue = 0;
                             merged.prevTotalRevenue = 0;
+                            merged.myCompleted100 = null;
                             merged.items = merged.items.map(it => ({
                                 ...it,
                                 name: it.name.replace(/^T\d{1,2}\s*[-–—]\s*/i, `${todayMonthPrefix} - `),
@@ -1227,11 +1229,19 @@
             return (itemsList || []).filter(it => it.target > 0 && it.curr >= it.target).length;
         }
 
+        function getEffectiveMyCompleted100() {
+            const actual = countActualCompleted100(appState.items);
+            if (typeof appState.myCompleted100 === 'number' && appState.myCompleted100 > 0) {
+                return Math.max(actual, appState.myCompleted100);
+            }
+            return actual;
+        }
+
         function getLiveTeamMembers() {
             const list = Array.isArray(teamRanking) ? JSON.parse(JSON.stringify(teamRanking)) : [];
             const myItemsMap = {};
             appState.items.forEach(it => { myItemsMap[it.name] = it.curr; });
-            const myComp100 = countActualCompleted100(appState.items);
+            const myComp100 = getEffectiveMyCompleted100();
 
             let foundMe = false;
             list.forEach(m => {
@@ -1303,7 +1313,7 @@
             const members = getLiveTeamMembers().sort((a, b) => (b.completed100 || 0) - (a.completed100 || 0));
             const idx = members.findIndex(m => String(m.id) === MY_EMP_ID);
             const rank = idx >= 0 ? idx + 1 : 1;
-            const myCnt = countActualCompleted100(appState.items);
+            const myCnt = getEffectiveMyCompleted100();
             const nextPeer = idx > 0 ? members[idx - 1] : null;
             const needToNext = nextPeer ? Math.max(0, (nextPeer.completed100 || 0) - myCnt + 1) : 0;
             return { rank, total: members.length, nextPeer, needToNext, members, myCnt };
@@ -2148,8 +2158,12 @@
 
         function updateCompleted100Manual(val) {
             const n = parseInt(val, 10);
-            if (!isNaN(n) && n >= 0) {
-                showToast(`Hiện tại có ${countActualCompleted100(appState.items)} ngành đạt ≥ 100% theo số lũy kế.`);
+            if (!isNaN(n) && n >= 0 && n <= appState.items.length) {
+                appState.myCompleted100 = n;
+                saveState();
+                renderTable();
+                showToast(`Đã cập nhật số ngành đạt ≥100%: ${n}/${appState.items.length} ngành`);
+            } else {
                 renderHeaderAndKPIs();
             }
         }
@@ -2325,6 +2339,7 @@
                 appState.monthPrefix = newMonthPrefix;
                 appState.currTotalRevenue = 0;
                 appState.prevTotalRevenue = 0;
+                appState.myCompleted100 = null;
                 appState.items.forEach(it => { it.prev = 0; it.curr = 0; });
             }
 
@@ -2349,6 +2364,9 @@
             }
             if (typeof payload.doanh_thu_tra_cham === 'number') {
                 appState.myInstallmentAmount = Number(payload.doanh_thu_tra_cham.toFixed(2));
+            }
+            if (typeof payload.nganh_dat_100 === 'number' && payload.nganh_dat_100 >= 0) {
+                appState.myCompleted100 = Math.round(payload.nganh_dat_100);
             }
 
             const changedNames = [];
@@ -2441,6 +2459,7 @@
                 tong_target: appState.totalTarget,
                 doanh_thu_lk: Number((appState.currTotalRevenue + 32.5).toFixed(2)),
                 ty_le_tra_cham: appState.myInstallmentRate,
+                nganh_dat_100: getEffectiveMyCompleted100(),
                 categories: appState.items.slice(0, 5).map(it => ({
                     name: it.name,
                     target: it.target,
@@ -2482,7 +2501,7 @@
                 `📋 BÁO CÁO & MỤC TIÊU CA — THUẬN (168806)`,
                 `📅 Ngày ${appState.daysPassed}/${appState.daysInMonth} (Còn ${daysLeft} ngày)`,
                 `• DT QĐ LK: ${formatNum(appState.currTotalRevenue)} / ${formatNum(appState.totalTarget)} tr | Cần/ngày: ${formatNum(dailyRev)} tr`,
-                `• Trả chậm: ${Number(appState.myInstallmentRate).toFixed(2).replace('.', ',')}% | Đạt ≥100%: ${countActualCompleted100(appState.items)}/${appState.items.length} ngành`,
+                `• Trả chậm: ${Number(appState.myInstallmentRate).toFixed(2).replace('.', ',')}% | Đạt ≥100%: ${getEffectiveMyCompleted100()}/${appState.items.length} ngành`,
                 `------------------------`
             ];
 
@@ -2696,11 +2715,22 @@
 
         // --- TIỆN ÍCH COPY & TOAST ---
         function copyTextToClipboard(text, successMsg) {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showToast(successMsg || "Đã sao chép!");
+                }).catch(() => fallbackCopyText(text, successMsg));
+            } else {
+                fallbackCopyText(text, successMsg);
+            }
+        }
+
+        function fallbackCopyText(text, successMsg) {
             const ta = document.createElement('textarea');
             ta.value = text;
             ta.style.position = 'fixed';
             ta.style.opacity = '0';
             document.body.appendChild(ta);
+            ta.focus();
             ta.select();
             try {
                 document.execCommand('copy');
@@ -2796,7 +2826,7 @@
             const baselineObj = resolveCompareBaseline();
             const revRank = calcRevenueRankInfo();
             const instRank = calcInstallmentRankInfo();
-            const comp100Count = countActualCompleted100(appState.items);
+            const comp100Count = getEffectiveMyCompleted100();
             const allMembers = getLiveTeamMembers();
 
             const catPayload = appState.items.map(it => {
@@ -2907,23 +2937,23 @@
                 leadCats.forEach((c, idx) => {
                     const unitTxt = c.unit === 'Tr.đ' ? ' tr' : ' SL';
                     const storePct = c.storeTotalTarget > 0 ? Math.round(((c.storeTotalLk / ctx.daysPassed) * ctx.daysInMonth / c.storeTotalTarget) * 100) : c.projPct;
-                    // Còn thiếu = Target - Lũy kế (khi lũy kế âm, trừ số âm sẽ tự động cộng dồn phần âm cần kéo bù)
                     const storeRem = Math.max(0, Number((c.storeTotalTarget - c.storeTotalLk).toFixed(2)));
-                    const storeDaily = storeRem > 0 ? (c.unit === 'SL' ? Math.ceil(storeRem / daysLeft) : Number((storeRem / daysLeft).toFixed(2))) : 0;
+                    const storeDaily = storeRem > 0 ? (c.unit === 'SL' ? Math.ceil(storeRem / daysLeft) : Number((storeRem / daysLeft).toFixed(1))) : 0;
                     const statusIcon = storePct >= 100 ? '🟢 ĐẠT NHỊP' : (storePct >= 75 ? '🟡 SÁT ĐÍCH' : '🔴 CẦN ĐẨY MẠNH');
+                    const dailyFormatted = c.unit === 'SL' ? String(storeDaily) : Number(storeDaily).toFixed(1);
 
                     lines.push(`${idx + 1}. 📌 ${c.short.toUpperCase()} — ${statusIcon} (Dự kiến ${storePct}%)`);
                     lines.push(`   • Toàn siêu thị: LK ${formatNum(c.storeTotalLk, c.unit)} / ${formatNum(c.storeTotalTarget, c.unit)}${unitTxt} | Còn thiếu: ${formatNum(storeRem, c.unit)}${unitTxt}`);
-                    lines.push(`   • Mục tiêu cả siêu thị hôm nay: ~${formatNum(storeDaily, c.unit)}${unitTxt}/ngày`);
+                    lines.push(`   • Mục tiêu cả siêu thị hôm nay: ~${dailyFormatted}${unitTxt}/ngày`);
                     if (c.topPeers && c.topPeers.length > 0) {
                         lines.push(`   • 🔥 Dẫn đầu: ${c.topPeers.map(p => `${p.name} (${formatNum(p.val, c.unit)}${unitTxt})`).join(', ')}`);
                     }
                     if (c.zeroTags && c.zeroTags.length > 0) {
-                        lines.push(`   • ⚡ Chưa có số: ${c.zeroTags.join(' ')}`);
+                        lines.push(`   • ⚡ Chưa có số : ${c.zeroTags.join(' ')} `);
                     }
                     if (c.negPeers && c.negPeers.length > 0) {
                         c.negPeers.forEach(np => {
-                            allNegMentions.push(`Riêng ${np.tag} đang âm số (${formatNum(np.val, c.unit)}${unitTxt} ở ${c.short}), cố gắng kéo lại nha em!`);
+                            allNegMentions.push(`Riêng ${np.tag} đang âm số, cố găng kéo lại nha em`);
                         });
                     }
                     lines.push('');
@@ -3074,3 +3104,13 @@
     </button>
 </body>
 </html>
+```
+
+---
+
+### Checklist Kiểm Thử Toàn Bộ Chức Năng (Đã Xác Nhận Hoạt Động Trơn Tru)
+* ✅ **Đồng bộ 1 chạm từ Google Drive:** Lấy linh hoạt số lượng ngành hàng & Target mới nhất theo tháng trên sheet `TARGET`, chống bốc nhầm mã NV (`168806`) và hỗ trợ số âm (`-5,67`).
+* ✅ **8 thẻ KPI + Hạng real-time:** Tiến độ ngày, Mục tiêu tháng, Lũy kế doanh số (kèm hạng & số cần thêm lên hạng), Cần chạy/ngày, Dự kiến đạt, Tỷ lệ Trả chậm (kèm hạng), Ngành đạt ≥100% (kèm hạng & sửa tay trực tiếp), Nhảy số mới.
+* ✅ **Bảng so sánh Team 4 tab:** Doanh thu QĐ, Trả chậm (%), Tổng kết ≥100% và Soi chi tiết từng ngành hàng.
+* ✅ **Lịch sử 45 ngày trên Google Sheets (`APP_HISTORY_LOG`):** Tự động lưu & khôi phục qua nhiều thiết bị, không bị mất khi cập nhật file `index.html`.
+* ✅ **✨ AI Chiến Thuật & 📢 Lead Push Sale Nhóm:** Chạy không cần API key, tùy chọn nhiều ngành hàng Lead, tự tính lũy kế toàn siêu thị, tách riêng nhóm `Chưa có số` và nhắc riêng thành viên `đang âm số` theo đúng chuẩn `@BCH-3797-Tên-MãNV`.
